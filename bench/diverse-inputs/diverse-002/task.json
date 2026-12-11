@@ -1,0 +1,4 @@
+{
+  "brief": "Make pick and omit usable on async object-with-rest schemas whose rest schema is also async. Preserve schema metadata and accurately infer the resulting input, output and issue types for selected/omitted entries.",
+  "publicTest": ["node", "__bench__/typecheck.mjs", "__bench__/type-smoke.ts"]
+}

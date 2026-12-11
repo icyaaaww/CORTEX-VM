@@ -1,0 +1,4 @@
+{
+  "brief": "When deserialize restores several referentially equal objects into the same Set or Map, preserve all entries and their original order. Do not silently lose, duplicate or move later entries while replacing references.",
+  "publicTest": ["node", "__bench__/public-test.mjs"]
+}

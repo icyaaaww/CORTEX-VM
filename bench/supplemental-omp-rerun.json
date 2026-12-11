@@ -1,0 +1,773 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-06T09:33:33.127Z",
+  "command": "node bench/supplemental-omp-rerun.mjs",
+  "artifactType": "supplemental live-model rerun; separate from bench/outcomes.json and bench/supplemental-omp.json",
+  "maxRounds": 3,
+  "configuration": {
+    "maxRounds": 3,
+    "model": "1212212/gpt-6.2-astra",
+    "transport": "local omp CLI print-mode, a fresh process for each model inference call",
+    "cliCommand": "omp",
+    "cliArguments": [
+      "--print",
+      "--mode=text",
+      "--model=1212212/gpt-6.2-astra",
+      "--tools=",
+      "--no-tools",
+      "--no-lsp",
+      "--no-extensions",
+      "--no-skills",
+      "--no-rules",
+      "--no-context-files",
+      "--no-session",
+      "--no-title"
+    ],
+    "isolation": "Each invocation uses a new empty temporary cwd outside the repository; session persistence, context files, rules, skills, extensions, LSP and tools are disabled. No repository, test-oracle implementation, upstream fix, session or diff is passed to omp.",
+    "retryPolicy": "none; CLI failures are retained with their request stage and stderr, and no response is synthesized.",
+    "cacheDirectory": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\cvm-bench-multi-repos"
+  },
+  "repositories": {
+    "ufo": {
+      "name": "unjs/ufo",
+      "url": "https://github.com/unjs/ufo.git"
+    },
+    "defu": {
+      "name": "unjs/defu",
+      "url": "https://github.com/unjs/defu.git"
+    },
+    "pathe": {
+      "name": "unjs/pathe",
+      "url": "https://github.com/unjs/pathe.git"
+    }
+  },
+  "scope": "Five historical regression cases across three TypeScript projects (unjs/ufo, unjs/pathe and unjs/defu). Selected upstream assertions only; full upstream suites and live-agent performance are not claimed.",
+  "runtime": {
+    "node": "v24.19.0",
+    "git": "git version 2.49.0.windows.1"
+  },
+  "cases": [
+    {
+      "id": "ufo-trailing-slash-query",
+      "repository": {
+        "name": "unjs/ufo",
+        "url": "https://github.com/unjs/ufo.git"
+      },
+      "title": "Trailing slash normalization with query parameters",
+      "parentCommit": "69e26f8983a6a67aa5bf8c50d9b9c06f17d32796",
+      "fixCommit": "6cd1fcd39d53f89e27b487f80f01c12fbee4ab88",
+      "baselineTestCommit": "5484260bda418efede63d4dc2536fdf80a8d5fd4",
+      "pinnedFixProof": {
+        "changedFiles": [
+          "src/utils.ts",
+          "test/trailing-slash.test.ts"
+        ],
+        "upstreamTestBlob": "af141d0aa864eb45d42697d342b9c3d7dee873a7",
+        "fixedSourceBlob": "fafa927d0be16449497997a55d1dbe251c89acd6"
+      },
+      "baselineContainsOnlyTrackedTestChanges": true,
+      "oracle": {
+        "type": "Selected assertion bodies from the pinned upstream test file, executed using Node assert instead of Vitest",
+        "parent": {
+          "assertions": 6,
+          "assertionFailures": 1,
+          "exitCode": 1,
+          "elapsedMs": 308,
+          "timedOut": false,
+          "passed": false
+        },
+        "upstreamFix": {
+          "assertions": 6,
+          "assertionFailures": 0,
+          "exitCode": 0,
+          "elapsedMs": 312,
+          "timedOut": false,
+          "passed": true
+        },
+        "redGreen": true,
+        "fullUpstreamTestSuite": "not run; this runner intentionally avoids package installation and lifecycle scripts"
+      },
+      "agent": {
+        "maxRounds": 3,
+        "status": "completed_with_cli_failures",
+        "accepted": true,
+        "candidateCount": 2,
+        "acceptedCandidateCount": 1,
+        "candidateBehavioralTestCount": 1,
+        "rejectedBeforeBehavioralTestCount": 1,
+        "candidates": [
+          {
+            "branchId": "branch-1",
+            "accepted": false,
+            "rounds": null,
+            "changedFiles": [],
+            "behavioralTestStatus": "rejected_before_behavioral_test",
+            "behavioralTest": null,
+            "reviewComplete": false,
+            "rejection": null,
+            "error": "omp exit 1: CLI failure at executor stage; stderr: Working...\nunknown: Unable to forward upstream stream."
+          },
+          {
+            "branchId": "branch-2",
+            "accepted": true,
+            "rounds": 1,
+            "changedFiles": [
+              "src/utils.ts"
+            ],
+            "behavioralTestStatus": "red_green",
+            "behavioralTest": {
+              "redGreen": true,
+              "reason": "red at base and green at candidate",
+              "baseExitCode": 1,
+              "candidateExitCode": 0
+            },
+            "reviewComplete": true,
+            "rejection": null,
+            "error": null
+          }
+        ],
+        "elapsedMs": 55992,
+        "modelCallCount": 7,
+        "failedModelCallCount": 1,
+        "modelElapsedMs": 80528,
+        "reportedModel": "1212212/gpt-6.2-astra",
+        "modelCalls": [
+          {
+            "callNumber": 1,
+            "stage": "planner",
+            "status": "returned",
+            "startedAt": "2026-12-06T09:33:36.957Z",
+            "elapsedMs": 10006
+          },
+          {
+            "callNumber": 2,
+            "stage": "executor",
+            "status": "returned",
+            "startedAt": "2026-12-06T09:33:49.018Z",
+            "elapsedMs": 9317
+          },
+          {
+            "callNumber": 3,
+            "stage": "executor",
+            "status": "returned",
+            "startedAt": "2026-12-06T09:33:49.471Z",
+            "elapsedMs": 9209
+          },
+          {
+            "callNumber": 4,
+            "stage": "executor",
+            "status": "returned",
+            "startedAt": "2026-12-06T09:33:58.397Z",
+            "elapsedMs": 12910
+          },
+          {
+            "callNumber": 5,
+            "stage": "executor",
+            "status": "returned",
+            "startedAt": "2026-12-06T09:33:58.746Z",
+            "elapsedMs": 5682
+          },
+          {
+            "callNumber": 6,
+            "stage": "critic",
+            "status": "returned",
+            "startedAt": "2026-12-06T09:34:05.670Z",
+            "elapsedMs": 24918
+          },
+          {
+            "callNumber": 7,
+            "stage": "executor",
+            "status": "cli_failure",
+            "startedAt": "2026-12-06T09:34:11.360Z",
+            "elapsedMs": 8486,
+            "error": "omp exit 1: CLI failure at executor stage; stderr: Working...\nunknown: Unable to forward upstream stream."
+          }
+        ]
+      },
+      "elapsedMs": 57567
+    },
+    {
+      "id": "ufo-parse-url-path-colon",
+      "repository": {
+        "name": "unjs/ufo",
+        "url": "https://github.com/unjs/ufo.git"
+      },
+      "title": "A colon in a URL pathname",
+      "parentCommit": "387d01aa02d58384bb59efbd47bc8f2d6320c247",
+      "fixCommit": "229e83e6b6c9c6edec4baa3a699bd6207ab031e1",
+      "baselineTestCommit": "e7435fc30f597f00f4d8f3401594d5d5ecae16a8",
+      "pinnedFixProof": {
+        "changedFiles": [
+          "src/parse.ts",
+          "test/parse.test.ts"
+        ],
+        "upstreamTestBlob": "c6e85653b1cd32014530a39788ec8dd8c6fe9b1e",
+        "fixedSourceBlob": "facf7cdaa63739a569512d840983d81ede50c14f"
+      },
+      "baselineContainsOnlyTrackedTestChanges": true,
+      "oracle": {
+        "type": "Selected assertion bodies from the pinned upstream test file, executed using Node assert instead of Vitest",
+        "parent": {
+          "assertions": 1,
+          "assertionFailures": 1,
+          "exitCode": 1,
+          "elapsedMs": 297,
+          "timedOut": false,
+          "passed": false
+        },
+        "upstreamFix": {
+          "assertions": 1,
+          "assertionFailures": 0,
+          "exitCode": 0,
+          "elapsedMs": 302,
+          "timedOut": false,
+          "passed": true
+        },
+        "redGreen": true,
+        "fullUpstreamTestSuite": "not run; this runner intentionally avoids package installation and lifecycle scripts"
+      },
+      "agent": {
+        "maxRounds": 3,
+        "status": "completed",
+        "accepted": true,
+        "candidateCount": 2,
+        "acceptedCandidateCount": 2,
+        "candidateBehavioralTestCount": 2,
+        "rejectedBeforeBehavioralTestCount": 0,
+        "candidates": [
+          {
+            "branchId": "branch-1",
+            "accepted": true,
+            "rounds": 1,
+            "changedFiles": [
+              "src/parse.ts"
+            ],
+            "behavioralTestStatus": "red_green",
+            "behavioralTest": {
+              "redGreen": true,
+              "reason": "red at base and green at candidate",
+              "baseExitCode": 1,
+              "candidateExitCode": 0
+            },
+            "reviewComplete": true,
+            "rejection": null,
+            "error": null
+          },
+          {
+            "branchId": "branch-2",
+            "accepted": true,
+            "rounds": 1,
+            "changedFiles": [
+              "src/parse.ts"
+            ],
+            "behavioralTestStatus": "red_green",
+            "behavioralTest": {
+              "redGreen": true,
+              "reason": "red at base and green at candidate",
+              "baseExitCode": 1,
+              "candidateExitCode": 0
+            },
+            "reviewComplete": true,
+            "rejection": null,
+            "error": null
+          }
+        ],
+        "elapsedMs": 51759,
+        "modelCallCount": 5,
+        "failedModelCallCount": 0,
+        "modelElapsedMs": 65855,
+        "reportedModel": "1212212/gpt-6.2-astra",
+        "modelCalls": [
+          {
+            "callNumber": 1,
+            "stage": "planner",
+            "status": "returned",
+            "startedAt": "2026-12-06T09:34:34.505Z",
+            "elapsedMs": 17123
+          },
+          {
+            "callNumber": 2,
+            "stage": "executor",
+            "status": "returned",
+            "startedAt": "2026-12-06T09:34:53.130Z",
+            "elapsedMs": 10790
+          },
+          {
+            "callNumber": 3,
+            "stage": "executor",
+            "status": "returned",
+            "startedAt": "2026-12-06T09:34:53.167Z",
+            "elapsedMs": 9074
+          },
+          {
+            "callNumber": 4,
+            "stage": "critic",
+            "status": "returned",
+            "startedAt": "2026-12-06T09:35:03.353Z",
+            "elapsedMs": 9686
+          },
+          {
+            "callNumber": 5,
+            "stage": "critic",
+            "status": "returned",
+            "startedAt": "2026-12-06T09:35:04.989Z",
+            "elapsedMs": 19182
+          }
+        ]
+      },
+      "elapsedMs": 53266
+    },
+    {
+      "id": "ufo-relative-protocol",
+      "repository": {
+        "name": "unjs/ufo",
+        "url": "https://github.com/unjs/ufo.git"
+      },
+      "title": "Applying a protocol to relative URL input",
+      "parentCommit": "1954caebf751d22f04fff059fc09412de3c6b86d",
+      "fixCommit": "62199a0cc84727b7b4666aaca8ff04cca2f68f3a",
+      "baselineTestCommit": "b0a8f21e1d09ce30559112f4d32c6290693e7589",
+      "pinnedFixProof": {
+        "changedFiles": [
+          "src/utils.ts",
+          "test/utilities.test.ts"
+        ],
+        "upstreamTestBlob": "16c3f12d0e03a918f4566c3759906a71796e6a28",
+        "fixedSourceBlob": "7ea72b9f6c65dbfc039026a210dbd454ba96b6ac"
+      },
+      "baselineContainsOnlyTrackedTestChanges": true,
+      "oracle": {
+        "type": "Selected assertion bodies from the pinned upstream test file, executed using Node assert instead of Vitest",
+        "parent": {
+          "assertions": 3,
+          "assertionFailures": 1,
+          "exitCode": 1,
+          "elapsedMs": 285,
+          "timedOut": false,
+          "passed": false
+        },
+        "upstreamFix": {
+          "assertions": 3,
+          "assertionFailures": 0,
+          "exitCode": 0,
+          "elapsedMs": 277,
+          "timedOut": false,
+          "passed": true
+        },
+        "redGreen": true,
+        "fullUpstreamTestSuite": "not run; this runner intentionally avoids package installation and lifecycle scripts"
+      },
+      "agent": {
+        "maxRounds": 3,
+        "status": "completed_with_cli_failures",
+        "accepted": true,
+        "candidateCount": 2,
+        "acceptedCandidateCount": 1,
+        "candidateBehavioralTestCount": 1,
+        "rejectedBeforeBehavioralTestCount": 1,
+        "candidates": [
+          {
+            "branchId": "branch-1",
+            "accepted": false,
+            "rounds": null,
+            "changedFiles": [],
+            "behavioralTestStatus": "rejected_before_behavioral_test",
+            "behavioralTest": null,
+            "reviewComplete": false,
+            "rejection": null,
+            "error": "omp request aborted at critic stage."
+          },
+          {
+            "branchId": "branch-2",
+            "accepted": true,
+            "rounds": 1,
+            "changedFiles": [
+              "src/utils.ts"
+            ],
+            "behavioralTestStatus": "red_green",
+            "behavioralTest": {
+              "redGreen": true,
+              "reason": "red at base and green at candidate",
+              "baseExitCode": 1,
+              "candidateExitCode": 0
+            },
+            "reviewComplete": true,
+            "rejection": null,
+            "error": null
+          }
+        ],
+        "elapsedMs": 71014,
+        "modelCallCount": 5,
+        "failedModelCallCount": 1,
+        "modelElapsedMs": 123064,
+        "reportedModel": "1212212/gpt-6.2-astra",
+        "modelCalls": [
+          {
+            "callNumber": 1,
+            "stage": "planner",
+            "status": "returned",
+            "startedAt": "2026-12-06T09:35:27.886Z",
+            "elapsedMs": 8933
+          },
+          {
+            "callNumber": 2,
+            "stage": "executor",
+            "status": "returned",
+            "startedAt": "2026-12-06T09:35:38.270Z",
+            "elapsedMs": 39479
+          },
+          {
+            "callNumber": 3,
+            "stage": "executor",
+            "status": "returned",
+            "startedAt": "2026-12-06T09:35:38.297Z",
+            "elapsedMs": 11505
+          },
+          {
+            "callNumber": 4,
+            "stage": "critic",
+            "status": "cli_failure",
+            "startedAt": "2026-12-06T09:35:50.839Z",
+            "elapsedMs": 45024,
+            "error": "omp request aborted at critic stage."
+          },
+          {
+            "callNumber": 5,
+            "stage": "critic",
+            "status": "returned",
+            "startedAt": "2026-12-06T09:36:18.762Z",
+            "elapsedMs": 18123
+          }
+        ]
+      },
+      "elapsedMs": 72464
+    },
+    {
+      "id": "defu-module-namespace",
+      "repository": {
+        "name": "unjs/defu",
+        "url": "https://github.com/unjs/defu.git"
+      },
+      "title": "Merge module namespace defaults",
+      "parentCommit": "7c7a9a48ed675990c222101e623ccb7ba317d16e",
+      "fixCommit": "1b9fcab2c1479f0295a5f867c6ec36a01fda2dfb",
+      "baselineTestCommit": "bc57f75e24e496f629a705976aa24cdc5cdea8ba",
+      "pinnedFixProof": {
+        "changedFiles": [
+          "src/_utils.ts",
+          "test/defu.test.ts",
+          "test/fixtures/index.ts",
+          "test/fixtures/nested.ts"
+        ],
+        "upstreamTestBlob": "c2f16007a52fc979eaba1b47fd30d98659ff7988",
+        "fixedSourceBlob": "41e29b9bf91e2578c8247922d0336cff731efcc6"
+      },
+      "baselineContainsOnlyTrackedTestChanges": true,
+      "oracle": {
+        "type": "Selected assertion bodies from the pinned upstream test file, executed using Node assert instead of Vitest",
+        "parent": {
+          "assertions": 1,
+          "assertionFailures": 1,
+          "exitCode": 1,
+          "elapsedMs": 242,
+          "timedOut": false,
+          "passed": false
+        },
+        "upstreamFix": {
+          "assertions": 1,
+          "assertionFailures": 0,
+          "exitCode": 0,
+          "elapsedMs": 254,
+          "timedOut": false,
+          "passed": true
+        },
+        "redGreen": true,
+        "fullUpstreamTestSuite": "not run; this runner intentionally avoids package installation and lifecycle scripts"
+      },
+      "agent": {
+        "maxRounds": 3,
+        "status": "completed_with_cli_failures",
+        "accepted": false,
+        "candidateCount": 2,
+        "acceptedCandidateCount": 0,
+        "candidateBehavioralTestCount": 0,
+        "rejectedBeforeBehavioralTestCount": 2,
+        "candidates": [
+          {
+            "branchId": "branch-1",
+            "accepted": false,
+            "rounds": null,
+            "changedFiles": [],
+            "behavioralTestStatus": "rejected_before_behavioral_test",
+            "behavioralTest": null,
+            "reviewComplete": false,
+            "rejection": null,
+            "error": "Patch for src/_utils.ts is not grounded in the fresh declaration frame."
+          },
+          {
+            "branchId": "branch-2",
+            "accepted": false,
+            "rounds": null,
+            "changedFiles": [],
+            "behavioralTestStatus": "rejected_before_behavioral_test",
+            "behavioralTest": null,
+            "reviewComplete": false,
+            "rejection": null,
+            "error": "omp request aborted at executor stage."
+          }
+        ],
+        "elapsedMs": 62683,
+        "modelCallCount": 3,
+        "failedModelCallCount": 1,
+        "modelElapsedMs": 96338,
+        "reportedModel": "1212212/gpt-6.2-astra",
+        "modelCalls": [
+          {
+            "callNumber": 1,
+            "stage": "planner",
+            "status": "returned",
+            "startedAt": "2026-12-06T09:36:40.337Z",
+            "elapsedMs": 15295
+          },
+          {
+            "callNumber": 2,
+            "stage": "executor",
+            "status": "returned",
+            "startedAt": "2026-12-06T09:36:56.481Z",
+            "elapsedMs": 36009
+          },
+          {
+            "callNumber": 3,
+            "stage": "executor",
+            "status": "cli_failure",
+            "startedAt": "2026-12-06T09:36:56.504Z",
+            "elapsedMs": 45034,
+            "error": "omp request aborted at executor stage."
+          }
+        ]
+      },
+      "elapsedMs": 64256
+    },
+    {
+      "id": "pathe-unc-resolve",
+      "repository": {
+        "name": "unjs/pathe",
+        "url": "https://github.com/unjs/pathe.git"
+      },
+      "title": "Preserve UNC roots while resolving paths",
+      "parentCommit": "55a21be8a14b70ec67098d3f68f54a34f3796fd4",
+      "fixCommit": "b52fcacc59717a1e4a8783d4bbfae7fa81b4db07",
+      "baselineTestCommit": "7d9f4881c0e80284b4661f404bf0c87aa709d0fe",
+      "pinnedFixProof": {
+        "changedFiles": [
+          "src/_path.ts",
+          "test/index.spec.ts"
+        ],
+        "upstreamTestBlob": "a57cf03eb2779df0daf2b532a77607c23ce62d27",
+        "fixedSourceBlob": "4151425d52e8c7bbc78d378f7f2bfd12fc729b50"
+      },
+      "baselineContainsOnlyTrackedTestChanges": true,
+      "oracle": {
+        "type": "Selected assertion bodies from the pinned upstream test file, executed using Node assert instead of Vitest",
+        "parent": {
+          "assertions": 5,
+          "assertionFailures": 5,
+          "exitCode": 1,
+          "elapsedMs": 294,
+          "timedOut": false,
+          "passed": false
+        },
+        "upstreamFix": {
+          "assertions": 5,
+          "assertionFailures": 0,
+          "exitCode": 0,
+          "elapsedMs": 277,
+          "timedOut": false,
+          "passed": true
+        },
+        "redGreen": true,
+        "fullUpstreamTestSuite": "not run; this runner intentionally avoids package installation and lifecycle scripts"
+      },
+      "agent": {
+        "maxRounds": 3,
+        "status": "completed_with_cli_failures",
+        "accepted": false,
+        "candidateCount": 2,
+        "acceptedCandidateCount": 0,
+        "candidateBehavioralTestCount": 0,
+        "rejectedBeforeBehavioralTestCount": 2,
+        "candidates": [
+          {
+            "branchId": "branch-1",
+            "accepted": false,
+            "rounds": null,
+            "changedFiles": [],
+            "behavioralTestStatus": "rejected_before_behavioral_test",
+            "behavioralTest": null,
+            "reviewComplete": false,
+            "rejection": null,
+            "error": "omp exit 1: CLI failure at executor stage; stderr: Working...\nunknown: Unable to forward upstream stream."
+          },
+          {
+            "branchId": "branch-2",
+            "accepted": false,
+            "rounds": null,
+            "changedFiles": [],
+            "behavioralTestStatus": "rejected_before_behavioral_test",
+            "behavioralTest": null,
+            "reviewComplete": false,
+            "rejection": null,
+            "error": "omp request aborted at critic stage."
+          }
+        ],
+        "elapsedMs": 146550,
+        "modelCallCount": 8,
+        "failedModelCallCount": 2,
+        "modelElapsedMs": 171469,
+        "reportedModel": "1212212/gpt-6.2-astra",
+        "modelCalls": [
+          {
+            "callNumber": 1,
+            "stage": "planner",
+            "status": "returned",
+            "startedAt": "2026-12-06T09:37:44.912Z",
+            "elapsedMs": 13900
+          },
+          {
+            "callNumber": 2,
+            "stage": "executor",
+            "status": "returned",
+            "startedAt": "2026-12-06T09:38:00.095Z",
+            "elapsedMs": 11972
+          },
+          {
+            "callNumber": 3,
+            "stage": "executor",
+            "status": "returned",
+            "startedAt": "2026-12-06T09:38:00.120Z",
+            "elapsedMs": 14405
+          },
+          {
+            "callNumber": 4,
+            "stage": "executor",
+            "status": "returned",
+            "startedAt": "2026-12-06T09:38:12.134Z",
+            "elapsedMs": 17335
+          },
+          {
+            "callNumber": 5,
+            "stage": "executor",
+            "status": "cli_failure",
+            "startedAt": "2026-12-06T09:38:14.574Z",
+            "elapsedMs": 15358,
+            "error": "omp exit 1: CLI failure at executor stage; stderr: Working...\nunknown: Unable to forward upstream stream."
+          },
+          {
+            "callNumber": 6,
+            "stage": "critic",
+            "status": "returned",
+            "startedAt": "2026-12-06T09:38:30.420Z",
+            "elapsedMs": 32783
+          },
+          {
+            "callNumber": 7,
+            "stage": "executor",
+            "status": "returned",
+            "startedAt": "2026-12-06T09:39:03.256Z",
+            "elapsedMs": 20684
+          },
+          {
+            "callNumber": 8,
+            "stage": "critic",
+            "status": "cli_failure",
+            "startedAt": "2026-12-06T09:39:24.818Z",
+            "elapsedMs": 45032,
+            "error": "omp request aborted at critic stage."
+          }
+        ]
+      },
+      "elapsedMs": 147967
+    }
+  ],
+  "status": "completed_with_cli_failures",
+  "priorAttempts": [
+    {
+      "status": "failed_before_model_response",
+      "startedAt": "2026-12-06T09:29:59.312Z",
+      "completedAt": "2026-12-06T09:30:17.524Z",
+      "maxRounds": 3,
+      "modelResponseCount": 0,
+      "cases": [
+        {
+          "id": "ufo-trailing-slash-query",
+          "cliInvocations": [
+            {
+              "callNumber": 1,
+              "stage": "cli_invocation_preflight",
+              "status": "cli_failure",
+              "error": "omp exit 2: CLI failure at other stage; stderr: Error: unknown flag: --no-advisor\nRun `omp --help` for available flags.."
+            }
+          ]
+        },
+        {
+          "id": "ufo-parse-url-path-colon",
+          "cliInvocations": [
+            {
+              "callNumber": 1,
+              "stage": "cli_invocation_preflight",
+              "status": "cli_failure",
+              "error": "omp exit 2: CLI failure at other stage; stderr: Error: unknown flag: --no-advisor\nRun `omp --help` for available flags.."
+            }
+          ]
+        },
+        {
+          "id": "ufo-relative-protocol",
+          "cliInvocations": [
+            {
+              "callNumber": 1,
+              "stage": "cli_invocation_preflight",
+              "status": "cli_failure",
+              "error": "omp exit 2: CLI failure at other stage; stderr: Error: unknown flag: --no-advisor\nRun `omp --help` for available flags.."
+            }
+          ]
+        },
+        {
+          "id": "defu-module-namespace",
+          "cliInvocations": [
+            {
+              "callNumber": 1,
+              "stage": "cli_invocation_preflight",
+              "status": "cli_failure",
+              "error": "omp exit 2: CLI failure at other stage; stderr: Error: unknown flag: --no-advisor\nRun `omp --help` for available flags.."
+            }
+          ]
+        },
+        {
+          "id": "pathe-unc-resolve",
+          "cliInvocations": [
+            {
+              "callNumber": 1,
+              "stage": "cli_invocation_preflight",
+              "status": "cli_failure",
+              "error": "omp exit 2: CLI failure at other stage; stderr: Error: unknown flag: --no-advisor\nRun `omp --help` for available flags.."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "caseCount": 5,
+    "oracleValidatedCaseCount": 5,
+    "acceptedCaseCount": 3,
+    "acceptedCandidateCount": 4,
+    "candidateCount": 10,
+    "candidateBehavioralTestCount": 4,
+    "rejectedBeforeBehavioralTestCount": 6,
+    "modelCallCount": 28,
+    "failedModelCallCount": 5
+  },
+  "completedAt": "2026-12-06T09:40:10.146Z",
+  "elapsedMs": 397019,
+  "oracleStatus": "historical_oracles_validated"
+}

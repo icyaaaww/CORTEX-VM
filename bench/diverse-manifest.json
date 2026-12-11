@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "scope": "Four curated historical TypeScript regressions across Valibot, Hono and SuperJSON. Selected public regressions only; no full upstream suite or live-agent performance is claimed.",
+  "runtime": {
+    "node": ">=24.0.0",
+    "compiler": "TypeScript 5.9.3 provisioned outside the workspace (PATH for tsc and NODE_PATH for runtime loaders); no lifecycle scripts or network at evaluation time",
+    "evidence": "Coordinator-only immutable parent/fix refs, blob-pinned source/test paths and an offline native oracle",
+    "validationCommand": "node bench/diverse-coordinator/validate.mjs",
+    "scope": "Curated parent source subsets, not complete upstream workspaces. Coordinator stages byte-verified fixed source overlays. Case 004 vendors parent-lockfile dependencies copy-anything 4.0.5 and is-what 5.5.0. Run outside a sandbox only on trusted historical inputs."
+  },
+  "repositories": {
+    "valibot": {"name": "open-circle/valibot", "url": "https://github.com/open-circle/valibot"},
+    "hono": {"name": "honojs/hono", "url": "https://github.com/honojs/hono"},
+    "superjson": {"name": "ravionhq/superjson", "url": "https://github.com/ravionhq/superjson"}
+  },
+  "cases": [
+    {
+      "caseId": "diverse-001",
+      "repositoryId": "valibot",
+      "title": "Preserve empty keys in issue dot paths",
+      "parentCommit": "af24c4ca42306684e9c10c6f51d559cb2ea49da6",
+      "fixCommit": "1dedcd1fa7e77559192f8104756b37cdec6785c1",
+      "sourcePaths": ["library/src/utils/getDotPath/getDotPath.ts", "library/src/methods/flatten/flatten.ts"],
+      "upstreamTestPaths": ["library/src/utils/getDotPath/getDotPath.test.ts", "library/src/methods/flatten/flatten.test.ts"],
+      "parentSourceBlobs": ["68435fef3fe03412343a4165b0411cec1a6838b0", "a13c844eff945865ecc8e2272d342881656053b8"],
+      "fixSourceBlobs": ["60bd039a45c2ee7922f106583566b524e9a1b8b1", "3daa07a735e42c0f1962fa8078267b944df9655e"],
+      "fixTestBlobs": ["f0a4f6abbf887484a620490666869b952bad28da", "aefccfbec3349f6a73c13fe3969672cabe573a81"],
+      "selectedAssertions": [
+        {"sourcePath": "library/src/utils/getDotPath/getDotPath.test.ts", "fixTestBlob": "f0a4f6abbf887484a620490666869b952bad28da", "selector": "test", "names": ["should return the dot path of an empty key", "should return the dot path with a leading empty key", "should return the dot path with multiple leading empty keys", "should return the dot path with a trailing empty key", "should return the dot path with a leading index of zero"], "fixturePath": "library/src/utils/getDotPath/getDotPath.selected.ts", "selectedFixtureSha256": "d85e2a0f5bb375765f7aa36486481053d8bdae3cef1b019fd3dff89d5c097f3b"},
+        {"sourcePath": "library/src/methods/flatten/flatten.test.ts", "fixTestBlob": "aefccfbec3349f6a73c13fe3969672cabe573a81", "selector": "test", "names": ["should return nested error with empty key", "should return nested errors with leading empty keys"], "fixturePath": "library/src/methods/flatten/flatten.selected.ts", "selectedFixtureSha256": "ed5655d1cd2bcfca671e89ad82c04486dfd28d8a7c6915486dd54ce5f296b7c2"}
+      ],
+      "taskStatus": "verified-fresh-digest-stage",
+      "provenanceStatus": "verified-git-test-blobs-and-selected-assertions",
+      "eligibility": "candidate-not-compared",
+      "selection": "New unskipped empty, leading-empty and trailing-empty key assertions in getDotPath and flatten.",
+      "selectedSha256": "d6ff7dfe9ad02fdbf49c6e3e5e16cc160ffd8263c7f4932ad5d673b8a7ecfd32",
+      "expectedRuntime": {"tests": 7, "assertionsOnPass": 7},
+      "oracleStatus": "verified-parent-red-fix-green",
+      "status": "candidate-not-compared"
+    },
+    {
+      "caseId": "diverse-002",
+      "repositoryId": "valibot",
+      "title": "Infer async object-with-rest pick and omit schemas",
+      "parentCommit": "dc2b4d6070d826ff7dbead13e17391aeaee81565",
+      "fixCommit": "af24c4ca42306684e9c10c6f51d559cb2ea49da6",
+      "sourcePaths": ["library/src/methods/omit/omit.ts", "library/src/methods/pick/pick.ts", "library/src/methods/partial/partial.ts", "library/src/methods/partial/partialAsync.ts", "library/src/methods/required/required.ts", "library/src/methods/required/requiredAsync.ts"],
+      "upstreamTestPaths": ["library/src/methods/omit/omit.test-d.ts", "library/src/methods/pick/pick.test-d.ts"],
+      "parentSourceBlobs": ["8a7a7bef53de8a84a246ca0fc859e7d9f0a2367e", "91ad6c14b5ca05feab188d56a9219f41c6e79f5c", "33f6ffab1c18c615c458fe626473bc88b559708a", "4fc7defda41112688c01587f67110dd5c94a95b7", "334c6d1c0ce7d1a324e8fe443a7bc8157fa55f15", "737a167c5567e59f3dc264bac6a1321bf1d64d71"],
+      "fixSourceBlobs": ["8c1fadc9c7166bccec5d239238b47c2cb0eceafd", "33e544dada890539c0d7edfbc2fb5111c3cfbc12", "f56c9743ef9514fc2172c8e1dc7a11f7de9cab21", "4dcd3510635be69998bf701d71b15de5caa5206a", "66e56b5ae9e062b3da6da13de8d08136f2e818df", "9d9d80e79140bcc249f386ee94f6d8da9e56e23d"],
+      "fixTestBlobs": ["169fc4adb438cf3c6aa4e6f219f98d197d3e844f", "a9efaf94fdeae558d721430dfca4acff49c27a65"],
+      "selectedAssertions": [
+        {"sourcePath": "library/src/methods/omit/omit.test-d.ts", "fixTestBlob": "169fc4adb438cf3c6aa4e6f219f98d197d3e844f", "selector": "describe", "names": ["objectWithRestAsync with async rest"], "fixturePath": "library/src/methods/omit/omit.selected.ts", "selectedFixtureSha256": "a6429e1cf4eedae920770ea926398cf11a05b4cc1e2d3de016cbd96fc7e12893"},
+        {"sourcePath": "library/src/methods/pick/pick.test-d.ts", "fixTestBlob": "a9efaf94fdeae558d721430dfca4acff49c27a65", "selector": "describe", "names": ["objectWithRestAsync with async rest"], "fixturePath": "library/src/methods/pick/pick.selected.ts", "selectedFixtureSha256": "23a326ea8ce63bc69c9830104a359db47ca725afc18c2e9f28162eac95dc36f9"}
+      ],
+      "taskStatus": "verified-fresh-digest-stage",
+      "provenanceStatus": "verified-git-test-blobs-and-selected-assertions",
+      "eligibility": "candidate-not-compared",
+      "selection": "New type-consumer assertions for pick/omit over async object schemas with an async rest schema.",
+      "selectedSha256": "223c93931a5098a999a1db99891bbeb4828c57da5111e15bd04b89457b0350c7",
+      "expectedParentDiagnosticCode": 2554,
+      "oracleStatus": "verified-parent-red-fix-green",
+      "status": "candidate-not-compared"
+    },
+    {
+      "caseId": "diverse-003",
+      "repositoryId": "hono",
+      "title": "Accept synchronous streaming error callbacks",
+      "parentCommit": "79f23af6080ad49f35f9e4fd1a4d9becb63c552f",
+      "fixCommit": "d867b9deb6a75907e57651fe8d615a8789355ce5",
+      "sourcePaths": ["src/helper/streaming/stream.ts", "src/helper/streaming/sse.ts", "src/helper/streaming/text.ts"],
+      "upstreamTestPaths": ["src/helper/streaming/stream.test.ts", "src/helper/streaming/sse.test.tsx"],
+      "parentSourceBlobs": ["6db85149ea2e3b146df0b08475f3e3ca18d6499e", "72ed7a5656dccbf9fb9105b3f223a07d3e563336", "fe707cc67ad52a1a16e6e98049e73fc0257b2180"],
+      "fixSourceBlobs": ["c8139a065050d56f38d4aa0b319fedc3bc900b3b", "b8b47ab2adeea2118a6d652c53ea436e48f09e91", "53f20883eecceff7ab13ffad59c0d280e9d4316f"],
+      "fixTestBlobs": ["531d5c9a3330aa0733e1571e8117afa9db2b56f2", "6e74924654485cb7ad71187203157b207d636c74"],
+      "selectedAssertions": [
+        {"sourcePath": "src/helper/streaming/stream.test.ts", "fixTestBlob": "531d5c9a3330aa0733e1571e8117afa9db2b56f2", "selector": "it", "names": ["Check stream Response if error occurred with a sync onError"], "fixturePath": "src/helper/streaming/stream.selected.ts", "selectedFixtureSha256": "fbed7d961cdce673c2d70a92d73a45546c15960224433a33a2e16658639238b2"},
+        {"sourcePath": "src/helper/streaming/sse.test.tsx", "fixTestBlob": "6e74924654485cb7ad71187203157b207d636c74", "selector": "it", "names": ["Check stream Response if error occurred with a sync onError"], "fixturePath": "src/helper/streaming/sse.selected.ts", "selectedFixtureSha256": "ed1512839cb67e0861effed07b643a9fbd8912c28d8de689d4baebf4cbff2762"}
+      ],
+      "taskStatus": "verified-fresh-digest-stage",
+      "provenanceStatus": "verified-git-test-blobs-and-selected-assertions",
+      "eligibility": "candidate-not-compared",
+      "selection": "New synchronous onError callback consumers check streamed error response bodies and callback delivery.",
+      "selectedSha256": "cbfd643b1b0d23eac1d7e46c9241e580a1106aecc200c9f2a0cb73b35580b980",
+      "expectedRuntime": {"tests": 2, "assertionsOnPass": 3},
+      "expectedParentDiagnosticCode": 2345,
+      "oracleStatus": "verified-parent-red-fix-green",
+      "status": "candidate-not-compared"
+    },
+    {
+      "caseId": "diverse-004",
+      "repositoryId": "superjson",
+      "title": "Preserve Set and Map order when restoring references",
+      "parentCommit": "0f3064c598c2447f20a5d6b427765ceb8e143114",
+      "fixCommit": "9da49ef37387bff433b9e3582c086c01b3bb7f3b",
+      "sourcePaths": ["src/accessDeep.ts"],
+      "upstreamTestPaths": ["src/index.test.ts"],
+      "parentSourceBlobs": ["ea986130c395928467c369b7c9c00d7856e2175d"],
+      "fixSourceBlobs": ["ce36e72cacbbd3ad907589eba2cd8101d7e550f8"],
+      "fixTestBlobs": ["e5158e9097669f034cd7a0a325f16357828443ab"],
+      "selectedAssertions": [
+        {"sourcePath": "src/index.test.ts", "fixTestBlob": "e5158e9097669f034cd7a0a325f16357828443ab", "selector": "test", "names": ["restores multiple referentially equal values inside the same Set", "restores multiple referentially equal keys inside the same Map"], "fixturePath": "src/index.selected.ts", "selectedFixtureSha256": "c3eda37d072c3c201db3f92104182c69d37122ee45260665b09b29bf24491166"}
+      ],
+      "taskStatus": "verified-fresh-digest-stage",
+      "provenanceStatus": "verified-git-test-blobs-and-selected-assertions",
+      "eligibility": "candidate-not-compared",
+      "selection": "New non-security serializer round-trip assertions for multiple referenced objects in one Set and Map.",
+      "selectedSha256": "c3eda37d072c3c201db3f92104182c69d37122ee45260665b09b29bf24491166",
+      "expectedRuntime": {"tests": 2, "assertionsOnPass": 8},
+      "oracleStatus": "verified-parent-red-fix-green",
+      "status": "candidate-not-compared"
+    }
+  ]
+}

@@ -1,0 +1,593 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-06T08:21:43.656Z",
+  "command": "Supplemental evaluation: isolated fresh omp print-mode process per CORTEX frame; no official HTTP transport",
+  "repositories": {
+    "ufo": {
+      "name": "unjs/ufo",
+      "url": "https://github.com/unjs/ufo.git"
+    },
+    "defu": {
+      "name": "unjs/defu",
+      "url": "https://github.com/unjs/defu.git"
+    },
+    "pathe": {
+      "name": "unjs/pathe",
+      "url": "https://github.com/unjs/pathe.git"
+    }
+  },
+  "scope": "Five historical regression cases across three TypeScript projects (unjs/ufo, unjs/pathe and unjs/defu). Selected upstream assertions only; full upstream suites and live-agent performance are not claimed.",
+  "runtime": {
+    "node": "v24.19.0",
+    "git": "git version 2.49.0.windows.1"
+  },
+  "provider": {
+    "kind": "supplemental-omp-cli",
+    "available": true,
+    "model": "1212212/gpt-6.2-astra",
+    "rounds": 1
+  },
+  "cases": [
+    {
+      "id": "ufo-trailing-slash-query",
+      "repository": {
+        "name": "unjs/ufo",
+        "url": "https://github.com/unjs/ufo.git"
+      },
+      "title": "Trailing slash normalization with query parameters",
+      "parentCommit": "69e26f8983a6a67aa5bf8c50d9b9c06f17d32796",
+      "fixCommit": "6cd1fcd39d53f89e27b487f80f01c12fbee4ab88",
+      "baselineTestCommit": "fe84345483b17a17ffb9664d3a218abdc789b456",
+      "pinnedFixProof": {
+        "changedFiles": [
+          "src/utils.ts",
+          "test/trailing-slash.test.ts"
+        ],
+        "upstreamTestBlob": "af141d0aa864eb45d42697d342b9c3d7dee873a7",
+        "fixedSourceBlob": "fafa927d0be16449497997a55d1dbe251c89acd6"
+      },
+      "baselineContainsOnlyTrackedTestChanges": true,
+      "oracle": {
+        "type": "Selected assertion bodies from the pinned upstream test file, executed using Node assert instead of Vitest",
+        "parent": {
+          "assertions": 6,
+          "assertionFailures": 1,
+          "exitCode": 1,
+          "elapsedMs": 272,
+          "timedOut": false,
+          "passed": false
+        },
+        "upstreamFix": {
+          "assertions": 6,
+          "assertionFailures": 0,
+          "exitCode": 0,
+          "elapsedMs": 276,
+          "timedOut": false,
+          "passed": true
+        },
+        "redGreen": true,
+        "fullUpstreamTestSuite": "not run; this runner intentionally avoids package installation and lifecycle scripts"
+      },
+      "agent": {
+        "status": "completed",
+        "accepted": true,
+        "candidateCount": 2,
+        "acceptedCandidateCount": 1,
+        "candidates": [
+          {
+            "accepted": false,
+            "error": "Tier 1 must return at most one action per fresh frame.",
+            "behavioralTest": null,
+            "changedFiles": [],
+            "redGreen": false,
+            "reviewComplete": false
+          },
+          {
+            "accepted": true,
+            "behavioralTest": {
+              "redGreen": true,
+              "reason": "red at base and green at candidate",
+              "base": {
+                "exitCode": 1,
+                "timedOut": false,
+                "startFailure": false,
+                "stdout": "CORTEX_ORACLE assertions=6 failures=1\n",
+                "stderr": "Upstream assertion failed: withoutTrailingSlash, queryParams: true: foo?k=/\nExpected values to be strictly equal:\n+ actual - expected\n\n+ 'fo?k=/'\n- 'foo?k=/'\n     ^\n\n"
+              },
+              "candidate": {
+                "exitCode": 0,
+                "timedOut": false,
+                "startFailure": false,
+                "stdout": "CORTEX_ORACLE assertions=6 failures=0\n",
+                "stderr": ""
+              },
+              "candidateTreeUnchanged": true
+            },
+            "changedFiles": [
+              "src/utils.ts"
+            ],
+            "redGreen": true,
+            "reviewComplete": true
+          }
+        ],
+        "frames": [
+          {
+            "stage": "Plan two meaningfully different bounded fixes. Return {\"branches\":[{\"approach\":\"concise strategy\",\"focus\":[{\"file\":\"tracked/p",
+            "startedAt": "2026-12-06T08:21:47.399Z",
+            "response": " {\n  \"branches\": [\n    {\n      \"approach\": \"In withoutTrailingSlash's query-aware branch, locate the first ? or # and trim only if the path immediately before it ends in /. Otherwise return the original input, so foo?k=/ stays unchanged.\",\n      \"focus\": [\n        {\"file\":\"src/utils.ts\",\"symbol\":\"withoutTrailingSlash\",\"line\":108,\"column\":17}\n      ]\n    },\n    {\n      \"approach\": \"Fix the shared query-aware hasTrailingSlash predicate to test only the path, not the query or fragment. Use that predicate to guard removal in withoutTrailingSlash, leaving the suffix verbatim and query-unaware behavior unchanged.\",\n      \"focus\": [\n        {\"file\":\"src/utils.ts\",\"symbol\":\"hasTrailingSlash\",\"line\":83,\"column\":17},\n        {\"file\":\"src/utils.ts\",\"symbol\":\"withoutTrailingSlash\",\"line\":108,\"column\":17}\n      ]\n    }\n  ]\n}",
+            "model": "gpt-6.2-astra",
+            "elapsedMs": 10227
+          },
+          {
+            "stage": "Use only code and coordinates present in this fresh state frame. Return exactly one action per frame. Supported actions: {\"ty",
+            "startedAt": "2026-12-06T08:21:59.217Z",
+            "response": " {\"type\":\"replace_declaration\",\"file\":\"src/utils.ts\",\"line\":108,\"column\":17,\"text\":\"export function withoutTrailingSlash(\\r\\n  input = \\\"\\\",\\r\\n  respectQueryAndFragment?: boolean\\r\\n): string {\\r\\n  if (!respectQueryAndFragment) {\\r\\n    return (hasTrailingSlash(input) ? input.slice(0, -1) : input) || \\\"/\\\";\\r\\n  }\\r\\n  const suffixIndex = input.search(/[?#]/);\\r\\n  const pathEnd = suffixIndex < 0 ? input.length : suffixIndex;\\r\\n  if (input[pathEnd - 1] !== \\\"/\\\") {\\r\\n    return input || \\\"/\\\";\\r\\n  }\\r\\n  return (input.slice(0, pathEnd - 1) || \\\"/\\\") + input.slice(pathEnd);\\r\\n}\"}",
+            "model": "gpt-6.2-astra",
+            "elapsedMs": 8660
+          },
+          {
+            "stage": "Use only code and coordinates present in this fresh state frame. Return exactly one action per frame. Supported actions: {\"ty",
+            "startedAt": "2026-12-06T08:21:59.243Z",
+            "response": " {\"actions\":[{\"type\":\"slice\",\"query\":\"src/utils.ts#TRAILING_SLASH_RE\",\"hops\":1}]}",
+            "model": "gpt-6.2-astra",
+            "elapsedMs": 7880
+          },
+          {
+            "stage": "Use only code and coordinates present in this fresh state frame. Return exactly one action per frame. Supported actions: {\"ty",
+            "startedAt": "2026-12-06T08:22:07.183Z",
+            "response": " {\"actions\":[{\"type\":\"patch\",\"file\":\"src/utils.ts\",\"find\":\"const TRAILING_SLASH_RE = /\\\\/$|\\\\/\\\\?|\\\\/#/;\",\"replace\":\"const TRAILING_SLASH_RE = /^[^?#]*\\\\/(?:[?#]|$)/;\"}]}",
+            "model": "gpt-6.2-astra",
+            "elapsedMs": 7844
+          },
+          {
+            "stage": "Review every change in this candidate-diff segment for behavior, edge cases and invariants. Reply {\"verdict\":\"accept\"|\"revise",
+            "startedAt": "2026-12-06T08:22:16.056Z",
+            "response": " {\"verdict\":\"accept\",\"concerns\":[]}",
+            "model": "gpt-6.2-astra",
+            "elapsedMs": 12346
+          }
+        ],
+        "elapsedMs": 42983,
+        "httpRequestCount": 0,
+        "httpElapsedMs": 0,
+        "modelCallCount": 5,
+        "modelElapsedMs": 46957,
+        "reportedModel": "gpt-6.2-astra"
+      }
+    },
+    {
+      "id": "ufo-parse-url-path-colon",
+      "repository": {
+        "name": "unjs/ufo",
+        "url": "https://github.com/unjs/ufo.git"
+      },
+      "title": "A colon in a URL pathname",
+      "parentCommit": "387d01aa02d58384bb59efbd47bc8f2d6320c247",
+      "fixCommit": "229e83e6b6c9c6edec4baa3a699bd6207ab031e1",
+      "baselineTestCommit": "ec221d8654f30ea8a53fc7fbca03f0189e021168",
+      "pinnedFixProof": {
+        "changedFiles": [
+          "src/parse.ts",
+          "test/parse.test.ts"
+        ],
+        "upstreamTestBlob": "c6e85653b1cd32014530a39788ec8dd8c6fe9b1e",
+        "fixedSourceBlob": "facf7cdaa63739a569512d840983d81ede50c14f"
+      },
+      "baselineContainsOnlyTrackedTestChanges": true,
+      "oracle": {
+        "type": "Selected assertion bodies from the pinned upstream test file, executed using Node assert instead of Vitest",
+        "parent": {
+          "assertions": 1,
+          "assertionFailures": 1,
+          "exitCode": 1,
+          "elapsedMs": 280,
+          "timedOut": false,
+          "passed": false
+        },
+        "upstreamFix": {
+          "assertions": 1,
+          "assertionFailures": 0,
+          "exitCode": 0,
+          "elapsedMs": 277,
+          "timedOut": false,
+          "passed": true
+        },
+        "redGreen": true,
+        "fullUpstreamTestSuite": "not run; this runner intentionally avoids package installation and lifecycle scripts"
+      },
+      "agent": {
+        "status": "completed",
+        "accepted": true,
+        "candidateCount": 2,
+        "acceptedCandidateCount": 2,
+        "candidates": [
+          {
+            "accepted": true,
+            "behavioralTest": {
+              "redGreen": true,
+              "reason": "red at base and green at candidate",
+              "base": {
+                "exitCode": 1,
+                "timedOut": false,
+                "startFailure": false,
+                "stdout": "CORTEX_ORACLE assertions=1 failures=1\n",
+                "stderr": "Upstream assertion failed: parseURL: https://test.com/t:est\nExpected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    auth: '',\n    hash: '',\n    host: 'test.com',\n+   pathname: 't:est',\n-   pathname: '/t:est',\n    protocol: 'https:',\n    search: ''\n  }\n\n"
+              },
+              "candidate": {
+                "exitCode": 0,
+                "timedOut": false,
+                "startFailure": false,
+                "stdout": "CORTEX_ORACLE assertions=1 failures=0\n",
+                "stderr": ""
+              },
+              "candidateTreeUnchanged": true
+            },
+            "changedFiles": [
+              "src/parse.ts"
+            ],
+            "redGreen": true,
+            "reviewComplete": true
+          },
+          {
+            "accepted": true,
+            "behavioralTest": {
+              "redGreen": true,
+              "reason": "red at base and green at candidate",
+              "base": {
+                "exitCode": 1,
+                "timedOut": false,
+                "startFailure": false,
+                "stdout": "CORTEX_ORACLE assertions=1 failures=1\n",
+                "stderr": "Upstream assertion failed: parseURL: https://test.com/t:est\nExpected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    auth: '',\n    hash: '',\n    host: 'test.com',\n+   pathname: 't:est',\n-   pathname: '/t:est',\n    protocol: 'https:',\n    search: ''\n  }\n\n"
+              },
+              "candidate": {
+                "exitCode": 0,
+                "timedOut": false,
+                "startFailure": false,
+                "stdout": "CORTEX_ORACLE assertions=1 failures=0\n",
+                "stderr": ""
+              },
+              "candidateTreeUnchanged": true
+            },
+            "changedFiles": [
+              "src/parse.ts"
+            ],
+            "redGreen": true,
+            "reviewComplete": true
+          }
+        ],
+        "frames": [
+          {
+            "stage": "Plan two meaningfully different bounded fixes. Return {\"branches\":[{\"approach\":\"concise strategy\",\"focus\":[{\"file\":\"tracked/p",
+            "startedAt": "2026-12-06T08:22:32.005Z",
+            "response": " {\n  \"branches\": [\n    {\n      \"approach\": \"Narrow the slash-stripping rule in parseURL to the URL form that requires it. A colon in a hostname URL’s pathname must not trigger removal of the leading slash from `/t:est`.\",\n      \"focus\": [\n        {\"file\":\"src/parse.ts\",\"symbol\":\"parseURL\",\"line\":47,\"column\":17}\n      ]\n    },\n    {\n      \"approach\": \"In the hostname branch, locate the end of the authority at the first `/`, `?`, `#`, or end of input. Pass the suffix unchanged to parsePath so `/t:est` retains both its slash and its colon.\",\n      \"focus\": [\n        {\"file\":\"src/parse.ts\",\"symbol\":\"parseURL\",\"line\":47,\"column\":17},\n        {\"file\":\"src/parse.ts\",\"symbol\":\"parsePath\",\"line\":96,\"column\":17}\n      ]\n    }\n  ]\n}",
+            "model": "gpt-6.2-astra",
+            "elapsedMs": 16489
+          },
+          {
+            "stage": "Use only code and coordinates present in this fresh state frame. Return exactly one action per frame. Supported actions: {\"ty",
+            "startedAt": "2026-12-06T08:22:49.962Z",
+            "response": " {\"actions\":[{\"type\":\"patch\",\"file\":\"src/parse.ts\",\"find\":\"    path.replace(/\\\\/(?=[A-Za-z]:)/, \\\"\\\"),\",\"replace\":\"    !host && protocol.toLowerCase() === \\\"file:\\\"\\r\\n      ? path.replace(/^\\\\/(?=[A-Za-z]:)/, \\\"\\\")\\r\\n      : path,\"}]}",
+            "model": "gpt-6.2-astra",
+            "elapsedMs": 8736
+          },
+          {
+            "stage": "Use only code and coordinates present in this fresh state frame. Return exactly one action per frame. Supported actions: {\"ty",
+            "startedAt": "2026-12-06T08:22:49.985Z",
+            "response": " {\"actions\":[{\"type\":\"patch\",\"file\":\"src/parse.ts\",\"find\":\"    path.replace(/\\\\/(?=[A-Za-z]:)/, \\\"\\\"),\",\"replace\":\"    host ? path : path.replace(/\\\\/(?=[A-Za-z]:)/, \\\"\\\"),\"}]}",
+            "model": "gpt-6.2-astra",
+            "elapsedMs": 5886
+          },
+          {
+            "stage": "Review every change in this candidate-diff segment for behavior, edge cases and invariants. Reply {\"verdict\":\"accept\"|\"revise",
+            "startedAt": "2026-12-06T08:22:56.912Z",
+            "response": " {\"verdict\":\"accept\",\"concerns\":[]}",
+            "model": "gpt-6.2-astra",
+            "elapsedMs": 5617
+          },
+          {
+            "stage": "Review every change in this candidate-diff segment for behavior, edge cases and invariants. Reply {\"verdict\":\"accept\"|\"revise",
+            "startedAt": "2026-12-06T08:22:59.696Z",
+            "response": " {\"verdict\":\"accept\",\"concerns\":[]}",
+            "model": "gpt-6.2-astra",
+            "elapsedMs": 22415
+          }
+        ],
+        "elapsedMs": 52074,
+        "httpRequestCount": 0,
+        "httpElapsedMs": 0,
+        "modelCallCount": 5,
+        "modelElapsedMs": 59143,
+        "reportedModel": "gpt-6.2-astra"
+      }
+    },
+    {
+      "id": "ufo-relative-protocol",
+      "repository": {
+        "name": "unjs/ufo",
+        "url": "https://github.com/unjs/ufo.git"
+      },
+      "title": "Applying a protocol to relative URL input",
+      "parentCommit": "1954caebf751d22f04fff059fc09412de3c6b86d",
+      "fixCommit": "62199a0cc84727b7b4666aaca8ff04cca2f68f3a",
+      "baselineTestCommit": "a3c06bedcdf69d699008910940cb73fdaabc1135",
+      "pinnedFixProof": {
+        "changedFiles": [
+          "src/utils.ts",
+          "test/utilities.test.ts"
+        ],
+        "upstreamTestBlob": "16c3f12d0e03a918f4566c3759906a71796e6a28",
+        "fixedSourceBlob": "7ea72b9f6c65dbfc039026a210dbd454ba96b6ac"
+      },
+      "baselineContainsOnlyTrackedTestChanges": true,
+      "oracle": {
+        "type": "Selected assertion bodies from the pinned upstream test file, executed using Node assert instead of Vitest",
+        "parent": {
+          "assertions": 3,
+          "assertionFailures": 1,
+          "exitCode": 1,
+          "elapsedMs": 283,
+          "timedOut": false,
+          "passed": false
+        },
+        "upstreamFix": {
+          "assertions": 3,
+          "assertionFailures": 0,
+          "exitCode": 0,
+          "elapsedMs": 277,
+          "timedOut": false,
+          "passed": true
+        },
+        "redGreen": true,
+        "fullUpstreamTestSuite": "not run; this runner intentionally avoids package installation and lifecycle scripts"
+      },
+      "agent": {
+        "status": "completed",
+        "accepted": false,
+        "candidateCount": 2,
+        "acceptedCandidateCount": 0,
+        "candidates": [
+          {
+            "accepted": false,
+            "error": "Tier 1 must return at most one action per fresh frame.",
+            "behavioralTest": null,
+            "changedFiles": [],
+            "redGreen": false,
+            "reviewComplete": false
+          },
+          {
+            "accepted": false,
+            "error": "Tier 1 must return at most one action per fresh frame.",
+            "behavioralTest": null,
+            "changedFiles": [],
+            "redGreen": false,
+            "reviewComplete": false
+          }
+        ],
+        "frames": [
+          {
+            "stage": "Plan two meaningfully different bounded fixes. Return {\"branches\":[{\"approach\":\"concise strategy\",\"focus\":[{\"file\":\"tracked/p",
+            "startedAt": "2026-12-06T08:23:25.664Z",
+            "response": " {\n  \"branches\": [\n    {\n      \"approach\": \"Add a guard in withProtocol for inputs beginning with //: prepend only the requested scheme and colon, leaving the input unchanged. Keep the existing path for all other inputs.\",\n      \"focus\": [\n        {\"file\":\"src/utils.ts\",\"symbol\":\"withProtocol\",\"line\":458,\"column\":17}\n      ]\n    },\n    {\n      \"approach\": \"Unify prefix replacement inside withProtocol: consume either a recognized scheme:// prefix or a leading //, then attach the requested protocol prefix once. For bare inputs, consume nothing; preserve the remaining text verbatim.\",\n      \"focus\": [\n        {\"file\":\"src/utils.ts\",\"symbol\":\"withProtocol\",\"line\":458,\"column\":17}\n      ]\n    }\n  ]\n}",
+            "model": "gpt-6.2-astra",
+            "elapsedMs": 9401
+          },
+          {
+            "stage": "Use only code and coordinates present in this fresh state frame. Return exactly one action per frame. Supported actions: {\"ty",
+            "startedAt": "2026-12-06T08:23:36.529Z",
+            "response": " {\"type\":\"patch\",\"file\":\"src/utils.ts\",\"find\":\"export function withProtocol(input: string, protocol: string): string {\\r\\n  const match = input.match(PROTOCOL_REGEX);\",\"replace\":\"export function withProtocol(input: string, protocol: string): string {\\r\\n  if (input.startsWith(\\\"//\\\") && protocol.endsWith(\\\"//\\\")) {\\r\\n    return protocol + input.slice(2);\\r\\n  }\\r\\n  const match = input.match(PROTOCOL_REGEX);\"}",
+            "model": "gpt-6.2-astra",
+            "elapsedMs": 7515
+          },
+          {
+            "stage": "Use only code and coordinates present in this fresh state frame. Return exactly one action per frame. Supported actions: {\"ty",
+            "startedAt": "2026-12-06T08:23:36.551Z",
+            "response": " {\"type\":\"patch\",\"file\":\"src/utils.ts\",\"find\":\"  if (!match) {\\r\\n    return protocol + input;\\r\\n  }\\r\\n  return protocol + input.slice(match[0].length);\",\"replace\":\"  const prefixLength = match ? match[0].length : input.startsWith(\\\"//\\\") ? 2 : 0;\\r\\n  return protocol + input.slice(prefixLength);\"}",
+            "model": "gpt-6.2-astra",
+            "elapsedMs": 8259
+          }
+        ],
+        "elapsedMs": 20964,
+        "httpRequestCount": 0,
+        "httpElapsedMs": 0,
+        "modelCallCount": 3,
+        "modelElapsedMs": 25175,
+        "reportedModel": "gpt-6.2-astra"
+      }
+    },
+    {
+      "id": "defu-module-namespace",
+      "repository": {
+        "name": "unjs/defu",
+        "url": "https://github.com/unjs/defu.git"
+      },
+      "title": "Merge module namespace defaults",
+      "parentCommit": "7c7a9a48ed675990c222101e623ccb7ba317d16e",
+      "fixCommit": "1b9fcab2c1479f0295a5f867c6ec36a01fda2dfb",
+      "baselineTestCommit": "e3a74680a8b656e35ceed160342ceb3137dd0c39",
+      "pinnedFixProof": {
+        "changedFiles": [
+          "src/_utils.ts",
+          "test/defu.test.ts",
+          "test/fixtures/index.ts",
+          "test/fixtures/nested.ts"
+        ],
+        "upstreamTestBlob": "c2f16007a52fc979eaba1b47fd30d98659ff7988",
+        "fixedSourceBlob": "41e29b9bf91e2578c8247922d0336cff731efcc6"
+      },
+      "baselineContainsOnlyTrackedTestChanges": true,
+      "oracle": {
+        "type": "Selected assertion bodies from the pinned upstream test file, executed using Node assert instead of Vitest",
+        "parent": {
+          "assertions": 1,
+          "assertionFailures": 1,
+          "exitCode": 1,
+          "elapsedMs": 249,
+          "timedOut": false,
+          "passed": false
+        },
+        "upstreamFix": {
+          "assertions": 1,
+          "assertionFailures": 0,
+          "exitCode": 0,
+          "elapsedMs": 246,
+          "timedOut": false,
+          "passed": true
+        },
+        "redGreen": true,
+        "fullUpstreamTestSuite": "not run; this runner intentionally avoids package installation and lifecycle scripts"
+      },
+      "agent": {
+        "status": "completed",
+        "accepted": false,
+        "candidateCount": 2,
+        "acceptedCandidateCount": 0,
+        "candidates": [
+          {
+            "accepted": false,
+            "error": "omp exit 1: CLI failure",
+            "behavioralTest": null,
+            "changedFiles": [],
+            "redGreen": false,
+            "reviewComplete": false
+          },
+          {
+            "accepted": false,
+            "error": "Tier 1 must return at most one action per fresh frame.",
+            "behavioralTest": null,
+            "changedFiles": [],
+            "redGreen": false,
+            "reviewComplete": false
+          }
+        ],
+        "frames": [
+          {
+            "stage": "Plan two meaningfully different bounded fixes. Return {\"branches\":[{\"approach\":\"concise strategy\",\"focus\":[{\"file\":\"tracked/p",
+            "startedAt": "2026-12-06T08:23:47.913Z",
+            "response": " {\n  \"branches\": [\n    {\n      \"approach\": \"Extend isPlainObject to recognize module namespaces as mergeable records without admitting other non-plain objects. Let the existing recursion preserve exp.nested alongside exp.anotherNested.\",\n      \"focus\": [\n        {\"file\":\"src/_utils.ts\",\"symbol\":\"isPlainObject\",\"line\":3,\"column\":17}\n      ]\n    },\n    {\n      \"approach\": \"Keep isPlainObject unchanged. At the recursive merge decision in _defu, shallow-copy a namespace operand’s own enumerable exports into a plain record, then merge it with the other operand using the existing precedence rules.\",\n      \"focus\": [\n        {\"file\":\"src/defu.ts\",\"symbol\":\"_defu\",\"line\":5,\"column\":10}\n      ]\n    }\n  ]\n}",
+            "model": "gpt-6.2-astra",
+            "elapsedMs": 9890
+          },
+          {
+            "stage": "Use only code and coordinates present in this fresh state frame. Return exactly one action per frame. Supported actions: {\"ty",
+            "startedAt": "2026-12-06T08:23:58.639Z",
+            "response": " {\"type\":\"slice\",\"query\":\"src/_utils.ts#isPlainObject\",\"hops\":1}",
+            "model": "gpt-6.2-astra",
+            "elapsedMs": 35682
+          },
+          {
+            "stage": "Use only code and coordinates present in this fresh state frame. Return exactly one action per frame. Supported actions: {\"ty",
+            "startedAt": "2026-12-06T08:23:58.662Z",
+            "response": null,
+            "error": "omp exit 1: CLI failure",
+            "elapsedMs": 39173
+          }
+        ],
+        "elapsedMs": 51284,
+        "httpRequestCount": 0,
+        "httpElapsedMs": 0,
+        "modelCallCount": 3,
+        "modelElapsedMs": 84745,
+        "reportedModel": "gpt-6.2-astra"
+      }
+    },
+    {
+      "id": "pathe-unc-resolve",
+      "repository": {
+        "name": "unjs/pathe",
+        "url": "https://github.com/unjs/pathe.git"
+      },
+      "title": "Preserve UNC roots while resolving paths",
+      "parentCommit": "55a21be8a14b70ec67098d3f68f54a34f3796fd4",
+      "fixCommit": "b52fcacc59717a1e4a8783d4bbfae7fa81b4db07",
+      "baselineTestCommit": "4235afbe9f108f7a77f9702d12bb37046d7fe01b",
+      "pinnedFixProof": {
+        "changedFiles": [
+          "src/_path.ts",
+          "test/index.spec.ts"
+        ],
+        "upstreamTestBlob": "a57cf03eb2779df0daf2b532a77607c23ce62d27",
+        "fixedSourceBlob": "4151425d52e8c7bbc78d378f7f2bfd12fc729b50"
+      },
+      "baselineContainsOnlyTrackedTestChanges": true,
+      "oracle": {
+        "type": "Selected assertion bodies from the pinned upstream test file, executed using Node assert instead of Vitest",
+        "parent": {
+          "assertions": 5,
+          "assertionFailures": 5,
+          "exitCode": 1,
+          "elapsedMs": 284,
+          "timedOut": false,
+          "passed": false
+        },
+        "upstreamFix": {
+          "assertions": 5,
+          "assertionFailures": 0,
+          "exitCode": 0,
+          "elapsedMs": 262,
+          "timedOut": false,
+          "passed": true
+        },
+        "redGreen": true,
+        "fullUpstreamTestSuite": "not run; this runner intentionally avoids package installation and lifecycle scripts"
+      },
+      "agent": {
+        "status": "completed",
+        "accepted": false,
+        "candidateCount": 2,
+        "acceptedCandidateCount": 0,
+        "candidates": [
+          {
+            "accepted": false,
+            "error": "omp exit 1: CLI failure",
+            "behavioralTest": null,
+            "changedFiles": [],
+            "redGreen": false,
+            "reviewComplete": false
+          },
+          {
+            "accepted": false,
+            "error": "Tier 1 must return at most one action per fresh frame.",
+            "behavioralTest": null,
+            "changedFiles": [],
+            "redGreen": false,
+            "reviewComplete": false
+          }
+        ],
+        "frames": [
+          {
+            "stage": "Plan two meaningfully different bounded fixes. Return {\"branches\":[{\"approach\":\"concise strategy\",\"focus\":[{\"file\":\"tracked/p",
+            "startedAt": "2026-12-06T08:24:41.043Z",
+            "response": " {\n  \"branches\": [\n    {\n      \"approach\": \"When resolve selects its absolute base, record whether it is UNC using either separator style. Keep segment normalization unchanged and emit '//' instead of '/' only for that base.\",\n      \"focus\": [\n        {\"file\":\"src/_path.ts\",\"symbol\":\"resolve\",\"line\":97,\"column\":14}\n      ]\n    },\n    {\n      \"approach\": \"For a selected UNC base, separate the '//server/share' root from the remaining segments. Normalize the tail and any relative arguments with the existing segment routine, then reattach the root. Leave non-UNC resolution unchanged.\",\n      \"focus\": [\n        {\"file\":\"src/_path.ts\",\"symbol\":\"resolve\",\"line\":97,\"column\":14},\n        {\"file\":\"src/_path.ts\",\"symbol\":\"normalizeString\",\"line\":136,\"column\":17}\n      ]\n    }\n  ]\n}",
+            "model": "gpt-6.2-astra",
+            "elapsedMs": 9985
+          },
+          {
+            "stage": "Use only code and coordinates present in this fresh state frame. Return exactly one action per frame. Supported actions: {\"ty",
+            "startedAt": "2026-12-06T08:24:52.185Z",
+            "response": null,
+            "error": "omp exit 1: CLI failure",
+            "elapsedMs": 39189
+          },
+          {
+            "stage": "Use only code and coordinates present in this fresh state frame. Return exactly one action per frame. Supported actions: {\"ty",
+            "startedAt": "2026-12-06T08:24:52.209Z",
+            "response": " {\"type\":\"patch\",\"file\":\"src/_path.ts\",\"find\":\"    resolvedPath = `${path}/${resolvedPath}`;\",\"replace\":\"    // A UNC server and share form the root; normalize only the segments below it.\\r\\n    const uncRoot = /^\\\\/\\\\/[^/]+\\\\/[^/]+/.exec(path);\\r\\n    if (uncRoot) {\\r\\n      const root = uncRoot[0];\\r\\n      const tail = normalizeString(`${path.slice(root.length)}/${resolvedPath}`, false);\\r\\n      return tail ? `${root}/${tail}` : root;\\r\\n    }\\r\\n\\r\\n    resolvedPath = `${path}/${resolvedPath}`;\"}",
+            "model": "gpt-6.2-astra",
+            "elapsedMs": 11791
+          }
+        ],
+        "elapsedMs": 51939,
+        "httpRequestCount": 0,
+        "httpElapsedMs": 0,
+        "modelCallCount": 3,
+        "modelElapsedMs": 60965,
+        "reportedModel": "gpt-6.2-astra"
+      }
+    }
+  ],
+  "completedAt": "2026-12-06T08:25:31.683Z",
+  "oracleStatus": "historical_oracles_validated",
+  "agentStatus": "runAgent_completed",
+  "status": "completed"
+}

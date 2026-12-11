@@ -1,0 +1,4 @@
+{
+  "brief": "When issue paths contain empty-string object keys, getDotPath and flatten should preserve the path separators and report the issue under nested errors. Keep existing behavior for ordinary non-empty keys and paths that cannot be represented as dot paths.",
+  "publicTest": ["node", "__bench__/public-test.mjs"]
+}

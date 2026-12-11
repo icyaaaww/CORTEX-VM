@@ -1,0 +1,11 @@
+{
+  "name": "cortex-vm",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A verifier-guided coding agent for TypeScript Git repositories",
+  "bin": {"cortex-vm": "./cli.mjs"},
+  "engines": {"node": ">=24.0.0"},
+  "scripts": {"start": "node cli.mjs", "test": "node --input-type=module -e \"import { glob } from 'node:fs/promises'; import { spawnSync } from 'node:child_process'; const files = []; for await (const file of glob('*.test.mjs')) files.push(file); if (!files.length) { console.error('No root *.test.mjs files found'); process.exitCode = 1; } else { const result = spawnSync(process.execPath, ['--test', '--test-concurrency=1', ...files], { stdio: 'inherit' }); if (result.error) throw result.error; process.exitCode = result.status ?? 1; }\"", "smoke": "node --test --test-name-pattern=\"local provider\" runtime.test.mjs"},
+  "dependencies": {"typescript": "5.9.3"}
+}

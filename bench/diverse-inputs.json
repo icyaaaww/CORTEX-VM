@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "corpusId": "cortex-diverse-v1",
+  "cases": [
+    {
+      "caseId": "diverse-001",
+      "sourcePath": "diverse-inputs/diverse-001/tree",
+      "taskPath": "diverse-inputs/diverse-001/task.json",
+      "expected": {
+        "publicTreeSha256": "ca2db0ead5ce6dab0d08c529fe96ebf726c406ef08b7a8cbfba5c445a8aa5612",
+        "taskSha256": "e8ac7e21b7808b3c26d74ae664f3be3a416b5560c8271f05db3343bfcbc5f0f8",
+        "inputSha256": "61970abd2318ab0fa45dbd9b43f4f3cdbbdad4c82741f84196db7ca9d3750870"
+      },
+      "provenanceRef": {
+        "path": "diverse-manifest.json",
+        "caseId": "diverse-001"
+      }
+    },
+    {
+      "caseId": "diverse-002",
+      "sourcePath": "diverse-inputs/diverse-002/tree",
+      "taskPath": "diverse-inputs/diverse-002/task.json",
+      "expected": {
+        "publicTreeSha256": "4a9f2bd90f2dba06017103d7a0abc4284a4f1a730a19ef2ff102541eab151cf8",
+        "taskSha256": "96f3a75508829dc64ed9f52253a3b815addc42bf043234496da205590e393d26",
+        "inputSha256": "4add6eb6ec928f1e03a78958678ded8e796849c52fb19f2f34ff2c0ec068c6d1"
+      },
+      "provenanceRef": {
+        "path": "diverse-manifest.json",
+        "caseId": "diverse-002"
+      }
+    },
+    {
+      "caseId": "diverse-003",
+      "sourcePath": "diverse-inputs/diverse-003/tree",
+      "taskPath": "diverse-inputs/diverse-003/task.json",
+      "expected": {
+        "publicTreeSha256": "cc374a69963e417b6f0b19e5ea1acfb5e1df870d744cc8c0562efaaf4d171ac7",
+        "taskSha256": "db9c7b4e234b3bd19607534962c128c6583776a1a07c4f3f70465e6ca8b0369d",
+        "inputSha256": "6119bce313661c215b99de70c983f86d169b82fdeb7571b5bb08bfdbe6631d7a"
+      },
+      "provenanceRef": {
+        "path": "diverse-manifest.json",
+        "caseId": "diverse-003"
+      }
+    },
+    {
+      "caseId": "diverse-004",
+      "sourcePath": "diverse-inputs/diverse-004/tree",
+      "taskPath": "diverse-inputs/diverse-004/task.json",
+      "expected": {
+        "publicTreeSha256": "19b890cfc43006cdda8ac33667f1d193c7157545e11819bc079bbcdd6abf88fe",
+        "taskSha256": "ebdd33729ff6dfd5e30db0e6ee5e6ce14cb316a44ae1c5b4fa63f30ae766a6c8",
+        "inputSha256": "534037031a9b653f4c385291634d8c7d53e1bbbddc3090d349b3a7f61345c598"
+      },
+      "provenanceRef": {
+        "path": "diverse-manifest.json",
+        "caseId": "diverse-004"
+      }
+    }
+  ]
+}

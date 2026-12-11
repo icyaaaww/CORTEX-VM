@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "protocol": "blind-public-parent-v1",
+  "status": "blocked_before_inference",
+  "comparisonType": "paired_product_evaluation",
+  "evidenceDate": "2026-12-06",
+  "caseBindings": [
+    {
+      "caseId": "diverse-001",
+      "sourcePath": "diverse-inputs/diverse-001/tree",
+      "taskPath": "diverse-inputs/diverse-001/task.json",
+      "expected": {
+        "publicTreeSha256": "ca2db0ead5ce6dab0d08c529fe96ebf726c406ef08b7a8cbfba5c445a8aa5612",
+        "taskSha256": "e8ac7e21b7808b3c26d74ae664f3be3a416b5560c8271f05db3343bfcbc5f0f8",
+        "inputSha256": "61970abd2318ab0fa45dbd9b43f4f3cdbbdad4c82741f84196db7ca9d3750870"
+      },
+      "provenanceRef": {"path": "diverse-manifest.json", "caseId": "diverse-001"}
+    },
+    {
+      "caseId": "diverse-002",
+      "sourcePath": "diverse-inputs/diverse-002/tree",
+      "taskPath": "diverse-inputs/diverse-002/task.json",
+      "expected": {
+        "publicTreeSha256": "4a9f2bd90f2dba06017103d7a0abc4284a4f1a730a19ef2ff102541eab151cf8",
+        "taskSha256": "96f3a75508829dc64ed9f52253a3b815addc42bf043234496da205590e393d26",
+        "inputSha256": "4add6eb6ec928f1e03a78958678ded8e796849c52fb19f2f34ff2c0ec068c6d1"
+      },
+      "provenanceRef": {"path": "diverse-manifest.json", "caseId": "diverse-002"}
+    },
+    {
+      "caseId": "diverse-003",
+      "sourcePath": "diverse-inputs/diverse-003/tree",
+      "taskPath": "diverse-inputs/diverse-003/task.json",
+      "expected": {
+        "publicTreeSha256": "cc374a69963e417b6f0b19e5ea1acfb5e1df870d744cc8c0562efaaf4d171ac7",
+        "taskSha256": "db9c7b4e234b3bd19607534962c128c6583776a1a07c4f3f70465e6ca8b0369d",
+        "inputSha256": "6119bce313661c215b99de70c983f86d169b82fdeb7571b5bb08bfdbe6631d7a"
+      },
+      "provenanceRef": {"path": "diverse-manifest.json", "caseId": "diverse-003"}
+    },
+    {
+      "caseId": "diverse-004",
+      "sourcePath": "diverse-inputs/diverse-004/tree",
+      "taskPath": "diverse-inputs/diverse-004/task.json",
+      "expected": {
+        "publicTreeSha256": "19b890cfc43006cdda8ac33667f1d193c7157545e11819bc079bbcdd6abf88fe",
+        "taskSha256": "ebdd33729ff6dfd5e30db0e6ee5e6ce14cb316a44ae1c5b4fa63f30ae766a6c8",
+        "inputSha256": "534037031a9b653f4c385291634d8c7d53e1bbbddc3090d349b3a7f61345c598"
+      },
+      "provenanceRef": {"path": "diverse-manifest.json", "caseId": "diverse-004"}
+    }
+  ],
+  "caseBindingStatus": "corpus-owned input digests verified; campaign pending; zero arms admitted",
+  "corpusInterface": {
+    "corpusId": "cortex-diverse-v1",
+    "schemaVersion": 1,
+    "reservedCaseIds": ["diverse-001", "diverse-002", "diverse-003", "diverse-004"],
+    "bindingIndex": "bench/diverse-inputs.json",
+    "bindingIndexSha256": "beae7334f52960888124eb4a05b04f7d042b24ab261111202a2fb4acf52c1502",
+    "pathResolution": "sourcePath and taskPath relative to bindingIndex; provenanceRef.path relative to bindingIndex directory",
+    "expectedDigestsAvailable": true
+  },
+  "verificationOwnership": "corpus worker self-validation; not independent",
+  "armsAdmitted": false,
+  "inputVerification": {
+    "bindingIndexShaMatched": true,
+    "publicInputDigestsVerified": 4,
+    "uniqueManifestCaseIdSelectors": 4,
+    "taskEnvelopesValid": 4,
+    "publicTestCommandsRunInDigestVerifiedWorkspace": 16,
+    "sourceAndTestProvenanceAgainstPinnedBlobsVerified": true,
+    "coordinatorProvenanceTestsPassed": 6,
+    "uniqueParentSourceBlobsVerified": 12,
+    "parentSourceBlobChecksBeforeAnyPublicCommand": 36,
+    "fixSourceBlobsVerified": 12,
+    "pinnedTestGitBlobsVerified": 7,
+    "selectedAssertionsBound": 13,
+    "oracleRedGreenCases": 4,
+    "admissionReady": true
+  },
+  "admissionBlockers": [
+    "No product arm was admitted; authentication, aggregate budget enforcement and/or a verified isolated product runner remain unresolved.",
+    "OS-level evaluation isolation is not attested."
+  ],
+  "validationEvidence": {
+    "owner": "corpus worker self-validation; not independent",
+    "recordedAt": "2026-12-06T14:22:24.079Z",
+    "runtime": "Node v24.19.0; TypeScript 5.9.3 external to public input",
+    "publicTestRuns": {"standaloneFreshStage": 4, "parentAndFixStages": 8, "stageUnitTests": 4, "passed": 16},
+    "parentSourceBlobChecksBeforePublicCommands": 36,
+    "fixSourceBlobsCheckedBeforeOverlay": 12,
+    "pinnedTestGitBlobsVerified": 7,
+    "selectedAssertionsBound": 13,
+    "coordinatorProvenanceTest": "6 passed, 0 failed",
+    "coordinatorOracleFilesAbsentFromPublicStage": true,
+    "parentRedFixGreenCases": 4,
+    "validationCommands": ["node --test bench/diverse-coordinator/validate.test.mjs", "node bench/diverse-coordinator/validate.mjs"],
+    "outcomeRecord": "bench/diverse-outcomes.json",
+    "hostEnvironment": "NODE_PATH set to pinned TypeScript node_modules; inherited environment and OS isolation not attested",
+    "modelCallMade": false
+  },
+  "attempts": [],
+  "comparativeScore": null,
+  "completedPairedTrials": 0,
+  "metricsSemantics": "Null means unknown or not measured, never zero or failure. Attempts means benchmark attempts only, not CLI preflight.",
+  "policy": {
+    "repetitionsPerCase": 3,
+    "maxSubmissionsPerArmPerTrial": 1,
+    "maxWorkflowRoundsPerArmPerTrial": 1,
+    "maxModelRequestsPerArmPerTrial": 8,
+    "maxAggregateTokensPerArmPerTrial": 64000,
+    "maxAggregateUsdPerArmPerTrial": "0.50",
+    "maxWallSecondsPerArmPerTrial": 180,
+    "allowedTools": ["read_public_workspace", "edit_public_workspace", "run_exact_public_test"],
+    "network": "trusted model transport only; no agent-controlled network",
+    "scoreUnit": "sealed behavior on one final patch per arm per paired trial"
+  },
+  "arms": [
+    {
+      "arm": "cortex-vm",
+      "availability": "not_admitted",
+      "cliVersion": null,
+      "auth": "not_evaluated_for_this_campaign",
+      "budgetEnforcement": "not_demonstrated_for_aggregate_limits",
+      "reason": "Historical runner exposes a test overlay, uses linked Git history and does not provide an equivalent blind CLI arm. No verified isolated product runner was admitted.",
+      "resolvedModel": null,
+      "metrics": null
+    },
+    {
+      "arm": "claude-code",
+      "availability": "blocked",
+      "cliVersion": "2.1.280",
+      "auth": "public_logged_in_status_but_prior_inference_authentication_error",
+      "budgetEnforcement": "public_cli_per_invocation_dollar_limit_only_verified_in_help",
+      "preflight": {"publicLoggedIn": true, "previousProbeExit": 1, "previousProbeSucceeded": false, "previousProbeModelAlias": "sonnet", "previousProbeBudgetUsd": "0.02", "previousProbeActualCostUsd": null, "newInferenceRequested": false},
+      "resolvedModel": null,
+      "metrics": null
+    },
+    {
+      "arm": "codex-cli",
+      "availability": "blocked",
+      "cliVersion": "0.153.4",
+      "auth": "public_status_not_logged_in",
+      "budgetEnforcement": "no_per_run_dollar_limit_in_public_exec_help",
+      "preflight": {"windowsLauncher": "codex.cmd", "defaultBashShim": "broken_target", "publicStatusExit": 1, "newInferenceRequested": false},
+      "resolvedModel": null,
+      "metrics": null
+    }
+  ],
+  "unmeasuredMetrics": ["inputTokens", "outputTokens", "cachedTokens", "reasoningTokens", "modelRequests", "candidates", "publicTestRuns", "actualCostUsd", "elapsedMs", "patchSha256", "parentRed", "referenceGreen", "candidateGreen", "regressionsPassed", "score"],
+  "isolationAttested": false
+}

@@ -1,0 +1,4 @@
+{
+  "brief": "Allow the streaming helpers' error callback to be synchronous as well as asynchronous. A callback that handles a stream failure must still receive the error and the response must still contain the expected error event or text.",
+  "publicTest": ["node", "__bench__/public-test.mjs"]
+}

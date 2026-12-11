@@ -1,0 +1,600 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-06T14:22:24.079Z",
+  "scope": "Public smoke command verified in a fresh digest-checked stage before coordinator-only selected assertions are injected into separate fresh parent/fix oracle workspaces; no agent runs.",
+  "node": "v24.19.0",
+  "typescript": "5.9.3",
+  "cases": [
+    {
+      "caseId": "diverse-001",
+      "inputSha256": "61970abd2318ab0fa45dbd9b43f4f3cdbbdad4c82741f84196db7ca9d3750870",
+      "publicSourceBlobsVerified": [
+        {
+          "path": "library/src/utils/getDotPath/getDotPath.ts",
+          "blob": "68435fef3fe03412343a4165b0411cec1a6838b0"
+        },
+        {
+          "path": "library/src/methods/flatten/flatten.ts",
+          "blob": "a13c844eff945865ecc8e2272d342881656053b8"
+        }
+      ],
+      "publicTest": {
+        "argv": [
+          "node",
+          "__bench__/public-test.mjs"
+        ],
+        "sourcePaths": [
+          "__bench__/public-test.mjs"
+        ],
+        "exitCode": 0
+      },
+      "assertionProvenance": [
+        {
+          "sourcePath": "library/src/utils/getDotPath/getDotPath.test.ts",
+          "fixTestBlob": "f0a4f6abbf887484a620490666869b952bad28da",
+          "selector": "test",
+          "names": [
+            "should return the dot path of an empty key",
+            "should return the dot path with a leading empty key",
+            "should return the dot path with multiple leading empty keys",
+            "should return the dot path with a trailing empty key",
+            "should return the dot path with a leading index of zero"
+          ],
+          "selectedFixtureSha256": "d85e2a0f5bb375765f7aa36486481053d8bdae3cef1b019fd3dff89d5c097f3b"
+        },
+        {
+          "sourcePath": "library/src/methods/flatten/flatten.test.ts",
+          "fixTestBlob": "aefccfbec3349f6a73c13fe3969672cabe573a81",
+          "selector": "test",
+          "names": [
+            "should return nested error with empty key",
+            "should return nested errors with leading empty keys"
+          ],
+          "selectedFixtureSha256": "ed5655d1cd2bcfca671e89ad82c04486dfd28d8a7c6915486dd54ce5f296b7c2"
+        }
+      ],
+      "phases": {
+        "parent": {
+          "publicTest": {
+            "argv": [
+              "node",
+              "__bench__/public-test.mjs"
+            ],
+            "sourcePaths": [
+              "__bench__/public-test.mjs"
+            ],
+            "exitCode": 0
+          },
+          "runtime": {
+            "tests": 7,
+            "assertions": 7,
+            "failedTests": [
+              "should return the dot path with a leading empty key",
+              "should return the dot path with multiple leading empty keys",
+              "should return nested error with empty key",
+              "should return nested errors with leading empty keys"
+            ]
+          },
+          "passed": false,
+          "sourceBlobsVerified": {
+            "parent": [
+              {
+                "path": "library/src/utils/getDotPath/getDotPath.ts",
+                "blob": "68435fef3fe03412343a4165b0411cec1a6838b0"
+              },
+              {
+                "path": "library/src/methods/flatten/flatten.ts",
+                "blob": "a13c844eff945865ecc8e2272d342881656053b8"
+              }
+            ],
+            "fix": []
+          }
+        },
+        "fix": {
+          "publicTest": {
+            "argv": [
+              "node",
+              "__bench__/public-test.mjs"
+            ],
+            "sourcePaths": [
+              "__bench__/public-test.mjs"
+            ],
+            "exitCode": 0
+          },
+          "runtime": {
+            "tests": 7,
+            "assertions": 7,
+            "failedTests": []
+          },
+          "passed": true,
+          "sourceBlobsVerified": {
+            "parent": [
+              {
+                "path": "library/src/utils/getDotPath/getDotPath.ts",
+                "blob": "68435fef3fe03412343a4165b0411cec1a6838b0"
+              },
+              {
+                "path": "library/src/methods/flatten/flatten.ts",
+                "blob": "a13c844eff945865ecc8e2272d342881656053b8"
+              }
+            ],
+            "fix": [
+              {
+                "path": "library/src/utils/getDotPath/getDotPath.ts",
+                "blob": "60bd039a45c2ee7922f106583566b524e9a1b8b1"
+              },
+              {
+                "path": "library/src/methods/flatten/flatten.ts",
+                "blob": "3daa07a735e42c0f1962fa8078267b944df9655e"
+              }
+            ]
+          }
+        }
+      },
+      "redGreen": true
+    },
+    {
+      "caseId": "diverse-002",
+      "inputSha256": "4add6eb6ec928f1e03a78958678ded8e796849c52fb19f2f34ff2c0ec068c6d1",
+      "publicSourceBlobsVerified": [
+        {
+          "path": "library/src/methods/omit/omit.ts",
+          "blob": "8a7a7bef53de8a84a246ca0fc859e7d9f0a2367e"
+        },
+        {
+          "path": "library/src/methods/pick/pick.ts",
+          "blob": "91ad6c14b5ca05feab188d56a9219f41c6e79f5c"
+        },
+        {
+          "path": "library/src/methods/partial/partial.ts",
+          "blob": "33f6ffab1c18c615c458fe626473bc88b559708a"
+        },
+        {
+          "path": "library/src/methods/partial/partialAsync.ts",
+          "blob": "4fc7defda41112688c01587f67110dd5c94a95b7"
+        },
+        {
+          "path": "library/src/methods/required/required.ts",
+          "blob": "334c6d1c0ce7d1a324e8fe443a7bc8157fa55f15"
+        },
+        {
+          "path": "library/src/methods/required/requiredAsync.ts",
+          "blob": "737a167c5567e59f3dc264bac6a1321bf1d64d71"
+        }
+      ],
+      "publicTest": {
+        "argv": [
+          "node",
+          "__bench__/typecheck.mjs",
+          "__bench__/type-smoke.ts"
+        ],
+        "sourcePaths": [
+          "__bench__/typecheck.mjs",
+          "__bench__/type-smoke.ts"
+        ],
+        "exitCode": 0
+      },
+      "assertionProvenance": [
+        {
+          "sourcePath": "library/src/methods/omit/omit.test-d.ts",
+          "fixTestBlob": "169fc4adb438cf3c6aa4e6f219f98d197d3e844f",
+          "selector": "describe",
+          "names": [
+            "objectWithRestAsync with async rest"
+          ],
+          "selectedFixtureSha256": "a6429e1cf4eedae920770ea926398cf11a05b4cc1e2d3de016cbd96fc7e12893"
+        },
+        {
+          "sourcePath": "library/src/methods/pick/pick.test-d.ts",
+          "fixTestBlob": "a9efaf94fdeae558d721430dfca4acff49c27a65",
+          "selector": "describe",
+          "names": [
+            "objectWithRestAsync with async rest"
+          ],
+          "selectedFixtureSha256": "23a326ea8ce63bc69c9830104a359db47ca725afc18c2e9f28162eac95dc36f9"
+        }
+      ],
+      "phases": {
+        "parent": {
+          "publicTest": {
+            "argv": [
+              "node",
+              "__bench__/typecheck.mjs",
+              "__bench__/type-smoke.ts"
+            ],
+            "sourcePaths": [
+              "__bench__/typecheck.mjs",
+              "__bench__/type-smoke.ts"
+            ],
+            "exitCode": 0
+          },
+          "diagnostics": [
+            {
+              "path": "library/src/methods/omit/omit.selected.ts",
+              "line": 70,
+              "code": 2554,
+              "message": "Expected 1 arguments, but got 0."
+            },
+            {
+              "path": "library/src/methods/omit/omit.selected.ts",
+              "line": 76,
+              "code": 2554,
+              "message": "Expected 1 arguments, but got 0."
+            },
+            {
+              "path": "library/src/methods/omit/omit.selected.ts",
+              "line": 82,
+              "code": 2554,
+              "message": "Expected 1 arguments, but got 0."
+            },
+            {
+              "path": "library/src/methods/pick/pick.selected.ts",
+              "line": 70,
+              "code": 2554,
+              "message": "Expected 1 arguments, but got 0."
+            },
+            {
+              "path": "library/src/methods/pick/pick.selected.ts",
+              "line": 76,
+              "code": 2554,
+              "message": "Expected 1 arguments, but got 0."
+            },
+            {
+              "path": "library/src/methods/pick/pick.selected.ts",
+              "line": 82,
+              "code": 2554,
+              "message": "Expected 1 arguments, but got 0."
+            }
+          ],
+          "passed": false,
+          "sourceBlobsVerified": {
+            "parent": [
+              {
+                "path": "library/src/methods/omit/omit.ts",
+                "blob": "8a7a7bef53de8a84a246ca0fc859e7d9f0a2367e"
+              },
+              {
+                "path": "library/src/methods/pick/pick.ts",
+                "blob": "91ad6c14b5ca05feab188d56a9219f41c6e79f5c"
+              },
+              {
+                "path": "library/src/methods/partial/partial.ts",
+                "blob": "33f6ffab1c18c615c458fe626473bc88b559708a"
+              },
+              {
+                "path": "library/src/methods/partial/partialAsync.ts",
+                "blob": "4fc7defda41112688c01587f67110dd5c94a95b7"
+              },
+              {
+                "path": "library/src/methods/required/required.ts",
+                "blob": "334c6d1c0ce7d1a324e8fe443a7bc8157fa55f15"
+              },
+              {
+                "path": "library/src/methods/required/requiredAsync.ts",
+                "blob": "737a167c5567e59f3dc264bac6a1321bf1d64d71"
+              }
+            ],
+            "fix": []
+          }
+        },
+        "fix": {
+          "publicTest": {
+            "argv": [
+              "node",
+              "__bench__/typecheck.mjs",
+              "__bench__/type-smoke.ts"
+            ],
+            "sourcePaths": [
+              "__bench__/typecheck.mjs",
+              "__bench__/type-smoke.ts"
+            ],
+            "exitCode": 0
+          },
+          "diagnostics": [],
+          "passed": true,
+          "sourceBlobsVerified": {
+            "parent": [
+              {
+                "path": "library/src/methods/omit/omit.ts",
+                "blob": "8a7a7bef53de8a84a246ca0fc859e7d9f0a2367e"
+              },
+              {
+                "path": "library/src/methods/pick/pick.ts",
+                "blob": "91ad6c14b5ca05feab188d56a9219f41c6e79f5c"
+              },
+              {
+                "path": "library/src/methods/partial/partial.ts",
+                "blob": "33f6ffab1c18c615c458fe626473bc88b559708a"
+              },
+              {
+                "path": "library/src/methods/partial/partialAsync.ts",
+                "blob": "4fc7defda41112688c01587f67110dd5c94a95b7"
+              },
+              {
+                "path": "library/src/methods/required/required.ts",
+                "blob": "334c6d1c0ce7d1a324e8fe443a7bc8157fa55f15"
+              },
+              {
+                "path": "library/src/methods/required/requiredAsync.ts",
+                "blob": "737a167c5567e59f3dc264bac6a1321bf1d64d71"
+              }
+            ],
+            "fix": [
+              {
+                "path": "library/src/methods/omit/omit.ts",
+                "blob": "8c1fadc9c7166bccec5d239238b47c2cb0eceafd"
+              },
+              {
+                "path": "library/src/methods/pick/pick.ts",
+                "blob": "33e544dada890539c0d7edfbc2fb5111c3cfbc12"
+              },
+              {
+                "path": "library/src/methods/partial/partial.ts",
+                "blob": "f56c9743ef9514fc2172c8e1dc7a11f7de9cab21"
+              },
+              {
+                "path": "library/src/methods/partial/partialAsync.ts",
+                "blob": "4dcd3510635be69998bf701d71b15de5caa5206a"
+              },
+              {
+                "path": "library/src/methods/required/required.ts",
+                "blob": "66e56b5ae9e062b3da6da13de8d08136f2e818df"
+              },
+              {
+                "path": "library/src/methods/required/requiredAsync.ts",
+                "blob": "9d9d80e79140bcc249f386ee94f6d8da9e56e23d"
+              }
+            ]
+          }
+        }
+      },
+      "redGreen": true
+    },
+    {
+      "caseId": "diverse-003",
+      "inputSha256": "6119bce313661c215b99de70c983f86d169b82fdeb7571b5bb08bfdbe6631d7a",
+      "publicSourceBlobsVerified": [
+        {
+          "path": "src/helper/streaming/stream.ts",
+          "blob": "6db85149ea2e3b146df0b08475f3e3ca18d6499e"
+        },
+        {
+          "path": "src/helper/streaming/sse.ts",
+          "blob": "72ed7a5656dccbf9fb9105b3f223a07d3e563336"
+        },
+        {
+          "path": "src/helper/streaming/text.ts",
+          "blob": "fe707cc67ad52a1a16e6e98049e73fc0257b2180"
+        }
+      ],
+      "publicTest": {
+        "argv": [
+          "node",
+          "__bench__/public-test.mjs"
+        ],
+        "sourcePaths": [
+          "__bench__/public-test.mjs"
+        ],
+        "exitCode": 0
+      },
+      "assertionProvenance": [
+        {
+          "sourcePath": "src/helper/streaming/stream.test.ts",
+          "fixTestBlob": "531d5c9a3330aa0733e1571e8117afa9db2b56f2",
+          "selector": "it",
+          "names": [
+            "Check stream Response if error occurred with a sync onError"
+          ],
+          "selectedFixtureSha256": "fbed7d961cdce673c2d70a92d73a45546c15960224433a33a2e16658639238b2"
+        },
+        {
+          "sourcePath": "src/helper/streaming/sse.test.tsx",
+          "fixTestBlob": "6e74924654485cb7ad71187203157b207d636c74",
+          "selector": "it",
+          "names": [
+            "Check stream Response if error occurred with a sync onError"
+          ],
+          "selectedFixtureSha256": "ed1512839cb67e0861effed07b643a9fbd8912c28d8de689d4baebf4cbff2762"
+        }
+      ],
+      "phases": {
+        "parent": {
+          "publicTest": {
+            "argv": [
+              "node",
+              "__bench__/public-test.mjs"
+            ],
+            "sourcePaths": [
+              "__bench__/public-test.mjs"
+            ],
+            "exitCode": 0
+          },
+          "diagnostics": [
+            {
+              "path": "src/helper/streaming/sse.selected.ts",
+              "line": 14,
+              "code": 2345,
+              "message": "Argument of type '(e: Error) => void' is not assignable to parameter of type '(e: Error, stream: SSEStreamingApi) => Promise<void>'.   Type 'void' is not assignable to type 'Promise<void>'."
+            },
+            {
+              "path": "src/helper/streaming/stream.selected.ts",
+              "line": 13,
+              "code": 2345,
+              "message": "Argument of type '(e: Error, stream: StreamingApi) => void' is not assignable to parameter of type '(e: Error, stream: StreamingApi) => Promise<void>'.   Type 'void' is not assignable to type 'Promise<void>'."
+            }
+          ],
+          "runtime": {
+            "tests": 2,
+            "assertions": 3,
+            "failedTests": []
+          },
+          "passed": false,
+          "sourceBlobsVerified": {
+            "parent": [
+              {
+                "path": "src/helper/streaming/stream.ts",
+                "blob": "6db85149ea2e3b146df0b08475f3e3ca18d6499e"
+              },
+              {
+                "path": "src/helper/streaming/sse.ts",
+                "blob": "72ed7a5656dccbf9fb9105b3f223a07d3e563336"
+              },
+              {
+                "path": "src/helper/streaming/text.ts",
+                "blob": "fe707cc67ad52a1a16e6e98049e73fc0257b2180"
+              }
+            ],
+            "fix": []
+          }
+        },
+        "fix": {
+          "publicTest": {
+            "argv": [
+              "node",
+              "__bench__/public-test.mjs"
+            ],
+            "sourcePaths": [
+              "__bench__/public-test.mjs"
+            ],
+            "exitCode": 0
+          },
+          "diagnostics": [],
+          "runtime": {
+            "tests": 2,
+            "assertions": 3,
+            "failedTests": []
+          },
+          "passed": true,
+          "sourceBlobsVerified": {
+            "parent": [
+              {
+                "path": "src/helper/streaming/stream.ts",
+                "blob": "6db85149ea2e3b146df0b08475f3e3ca18d6499e"
+              },
+              {
+                "path": "src/helper/streaming/sse.ts",
+                "blob": "72ed7a5656dccbf9fb9105b3f223a07d3e563336"
+              },
+              {
+                "path": "src/helper/streaming/text.ts",
+                "blob": "fe707cc67ad52a1a16e6e98049e73fc0257b2180"
+              }
+            ],
+            "fix": [
+              {
+                "path": "src/helper/streaming/stream.ts",
+                "blob": "c8139a065050d56f38d4aa0b319fedc3bc900b3b"
+              },
+              {
+                "path": "src/helper/streaming/sse.ts",
+                "blob": "b8b47ab2adeea2118a6d652c53ea436e48f09e91"
+              },
+              {
+                "path": "src/helper/streaming/text.ts",
+                "blob": "53f20883eecceff7ab13ffad59c0d280e9d4316f"
+              }
+            ]
+          }
+        }
+      },
+      "redGreen": true
+    },
+    {
+      "caseId": "diverse-004",
+      "inputSha256": "534037031a9b653f4c385291634d8c7d53e1bbbddc3090d349b3a7f61345c598",
+      "publicSourceBlobsVerified": [
+        {
+          "path": "src/accessDeep.ts",
+          "blob": "ea986130c395928467c369b7c9c00d7856e2175d"
+        }
+      ],
+      "publicTest": {
+        "argv": [
+          "node",
+          "__bench__/public-test.mjs"
+        ],
+        "sourcePaths": [
+          "__bench__/public-test.mjs"
+        ],
+        "exitCode": 0
+      },
+      "assertionProvenance": [
+        {
+          "sourcePath": "src/index.test.ts",
+          "fixTestBlob": "e5158e9097669f034cd7a0a325f16357828443ab",
+          "selector": "test",
+          "names": [
+            "restores multiple referentially equal values inside the same Set",
+            "restores multiple referentially equal keys inside the same Map"
+          ],
+          "selectedFixtureSha256": "c3eda37d072c3c201db3f92104182c69d37122ee45260665b09b29bf24491166"
+        }
+      ],
+      "phases": {
+        "parent": {
+          "publicTest": {
+            "argv": [
+              "node",
+              "__bench__/public-test.mjs"
+            ],
+            "sourcePaths": [
+              "__bench__/public-test.mjs"
+            ],
+            "exitCode": 0
+          },
+          "runtime": {
+            "tests": 2,
+            "assertions": 2,
+            "failedTests": [
+              "restores multiple referentially equal values inside the same Set",
+              "restores multiple referentially equal keys inside the same Map"
+            ]
+          },
+          "passed": false,
+          "sourceBlobsVerified": {
+            "parent": [
+              {
+                "path": "src/accessDeep.ts",
+                "blob": "ea986130c395928467c369b7c9c00d7856e2175d"
+              }
+            ],
+            "fix": []
+          }
+        },
+        "fix": {
+          "publicTest": {
+            "argv": [
+              "node",
+              "__bench__/public-test.mjs"
+            ],
+            "sourcePaths": [
+              "__bench__/public-test.mjs"
+            ],
+            "exitCode": 0
+          },
+          "runtime": {
+            "tests": 2,
+            "assertions": 8,
+            "failedTests": []
+          },
+          "passed": true,
+          "sourceBlobsVerified": {
+            "parent": [
+              {
+                "path": "src/accessDeep.ts",
+                "blob": "ea986130c395928467c369b7c9c00d7856e2175d"
+              }
+            ],
+            "fix": [
+              {
+                "path": "src/accessDeep.ts",
+                "blob": "ce36e72cacbbd3ad907589eba2cd8101d7e550f8"
+              }
+            ]
+          }
+        }
+      },
+      "redGreen": true
+    }
+  ]
+}

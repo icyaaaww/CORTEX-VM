@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-06T10:11:15.898Z",
+  "command": "node bench/run.mjs",
+  "repositories": {
+    "ufo": {
+      "name": "unjs/ufo",
+      "url": "https://github.com/unjs/ufo.git"
+    },
+    "defu": {
+      "name": "unjs/defu",
+      "url": "https://github.com/unjs/defu.git"
+    },
+    "pathe": {
+      "name": "unjs/pathe",
+      "url": "https://github.com/unjs/pathe.git"
+    }
+  },
+  "scope": "Five historical regression cases across three TypeScript projects (unjs/ufo, unjs/pathe and unjs/defu). Selected upstream assertions only; full upstream suites and live-agent performance are not claimed.",
+  "runtime": {
+    "node": "v24.19.0",
+    "git": "git version 2.49.0.windows.1"
+  },
+  "provider": {
+    "kind": "none",
+    "available": false,
+    "envPresence": {
+      "OPENAI_API_KEY": "unset",
+      "OPENAI_BASE_URL": "unset",
+      "ANTHROPIC_API_KEY": "unset",
+      "GEMINI_API_KEY": "unset",
+      "GOOGLE_API_KEY": "unset",
+      "OPENROUTER_API_KEY": "unset"
+    },
+    "cliProbe": "disabled by command-line option"
+  },
+  "cases": [
+    {
+      "id": "ufo-trailing-slash-query",
+      "repository": {
+        "name": "unjs/ufo",
+        "url": "https://github.com/unjs/ufo.git"
+      },
+      "title": "Trailing slash normalization with query parameters",
+      "parentCommit": "69e26f8983a6a67aa5bf8c50d9b9c06f17d32796",
+      "fixCommit": "6cd1fcd39d53f89e27b487f80f01c12fbee4ab88",
+      "baselineTestCommit": "9fb939173cb9f7195fab8603fc478f0ce4f4e241",
+      "pinnedFixProof": {
+        "changedFiles": [
+          "src/utils.ts",
+          "test/trailing-slash.test.ts"
+        ],
+        "upstreamTestBlob": "af141d0aa864eb45d42697d342b9c3d7dee873a7",
+        "fixedSourceBlob": "fafa927d0be16449497997a55d1dbe251c89acd6"
+      },
+      "baselineContainsOnlyTrackedTestChanges": true,
+      "oracle": {
+        "type": "Selected assertion bodies from the pinned upstream test file, executed using Node assert instead of Vitest",
+        "parent": {
+          "assertions": 6,
+          "assertionFailures": 1,
+          "exitCode": 1,
+          "elapsedMs": 280,
+          "timedOut": false,
+          "passed": false
+        },
+        "upstreamFix": {
+          "assertions": 6,
+          "assertionFailures": 0,
+          "exitCode": 0,
+          "elapsedMs": 277,
+          "timedOut": false,
+          "passed": true
+        },
+        "redGreen": true,
+        "fullUpstreamTestSuite": "not run; this runner intentionally avoids package installation and lifecycle scripts"
+      },
+      "agent": {
+        "status": "not_run_missing_provider"
+      }
+    },
+    {
+      "id": "ufo-parse-url-path-colon",
+      "repository": {
+        "name": "unjs/ufo",
+        "url": "https://github.com/unjs/ufo.git"
+      },
+      "title": "A colon in a URL pathname",
+      "parentCommit": "387d01aa02d58384bb59efbd47bc8f2d6320c247",
+      "fixCommit": "229e83e6b6c9c6edec4baa3a699bd6207ab031e1",
+      "baselineTestCommit": "0cc7bc98a33063858b37bd27bc532c1630f86364",
+      "pinnedFixProof": {
+        "changedFiles": [
+          "src/parse.ts",
+          "test/parse.test.ts"
+        ],
+        "upstreamTestBlob": "c6e85653b1cd32014530a39788ec8dd8c6fe9b1e",
+        "fixedSourceBlob": "facf7cdaa63739a569512d840983d81ede50c14f"
+      },
+      "baselineContainsOnlyTrackedTestChanges": true,
+      "oracle": {
+        "type": "Selected assertion bodies from the pinned upstream test file, executed using Node assert instead of Vitest",
+        "parent": {
+          "assertions": 1,
+          "assertionFailures": 1,
+          "exitCode": 1,
+          "elapsedMs": 282,
+          "timedOut": false,
+          "passed": false
+        },
+        "upstreamFix": {
+          "assertions": 1,
+          "assertionFailures": 0,
+          "exitCode": 0,
+          "elapsedMs": 276,
+          "timedOut": false,
+          "passed": true
+        },
+        "redGreen": true,
+        "fullUpstreamTestSuite": "not run; this runner intentionally avoids package installation and lifecycle scripts"
+      },
+      "agent": {
+        "status": "not_run_missing_provider"
+      }
+    },
+    {
+      "id": "ufo-relative-protocol",
+      "repository": {
+        "name": "unjs/ufo",
+        "url": "https://github.com/unjs/ufo.git"
+      },
+      "title": "Applying a protocol to relative URL input",
+      "parentCommit": "1954caebf751d22f04fff059fc09412de3c6b86d",
+      "fixCommit": "62199a0cc84727b7b4666aaca8ff04cca2f68f3a",
+      "baselineTestCommit": "488b7f8182b5ca442f5faa5da4273ac929a00259",
+      "pinnedFixProof": {
+        "changedFiles": [
+          "src/utils.ts",
+          "test/utilities.test.ts"
+        ],
+        "upstreamTestBlob": "16c3f12d0e03a918f4566c3759906a71796e6a28",
+        "fixedSourceBlob": "7ea72b9f6c65dbfc039026a210dbd454ba96b6ac"
+      },
+      "baselineContainsOnlyTrackedTestChanges": true,
+      "oracle": {
+        "type": "Selected assertion bodies from the pinned upstream test file, executed using Node assert instead of Vitest",
+        "parent": {
+          "assertions": 3,
+          "assertionFailures": 1,
+          "exitCode": 1,
+          "elapsedMs": 290,
+          "timedOut": false,
+          "passed": false
+        },
+        "upstreamFix": {
+          "assertions": 3,
+          "assertionFailures": 0,
+          "exitCode": 0,
+          "elapsedMs": 294,
+          "timedOut": false,
+          "passed": true
+        },
+        "redGreen": true,
+        "fullUpstreamTestSuite": "not run; this runner intentionally avoids package installation and lifecycle scripts"
+      },
+      "agent": {
+        "status": "not_run_missing_provider"
+      }
+    },
+    {
+      "id": "defu-module-namespace",
+      "repository": {
+        "name": "unjs/defu",
+        "url": "https://github.com/unjs/defu.git"
+      },
+      "title": "Merge module namespace defaults",
+      "parentCommit": "7c7a9a48ed675990c222101e623ccb7ba317d16e",
+      "fixCommit": "1b9fcab2c1479f0295a5f867c6ec36a01fda2dfb",
+      "baselineTestCommit": "7655c18532fd93bf99b64e900fc308492f207230",
+      "pinnedFixProof": {
+        "changedFiles": [
+          "src/_utils.ts",
+          "test/defu.test.ts",
+          "test/fixtures/index.ts",
+          "test/fixtures/nested.ts"
+        ],
+        "upstreamTestBlob": "c2f16007a52fc979eaba1b47fd30d98659ff7988",
+        "fixedSourceBlob": "41e29b9bf91e2578c8247922d0336cff731efcc6"
+      },
+      "baselineContainsOnlyTrackedTestChanges": true,
+      "oracle": {
+        "type": "Selected assertion bodies from the pinned upstream test file, executed using Node assert instead of Vitest",
+        "parent": {
+          "assertions": 1,
+          "assertionFailures": 1,
+          "exitCode": 1,
+          "elapsedMs": 245,
+          "timedOut": false,
+          "passed": false
+        },
+        "upstreamFix": {
+          "assertions": 1,
+          "assertionFailures": 0,
+          "exitCode": 0,
+          "elapsedMs": 236,
+          "timedOut": false,
+          "passed": true
+        },
+        "redGreen": true,
+        "fullUpstreamTestSuite": "not run; this runner intentionally avoids package installation and lifecycle scripts"
+      },
+      "agent": {
+        "status": "not_run_missing_provider"
+      }
+    },
+    {
+      "id": "pathe-unc-resolve",
+      "repository": {
+        "name": "unjs/pathe",
+        "url": "https://github.com/unjs/pathe.git"
+      },
+      "title": "Preserve UNC roots while resolving paths",
+      "parentCommit": "55a21be8a14b70ec67098d3f68f54a34f3796fd4",
+      "fixCommit": "b52fcacc59717a1e4a8783d4bbfae7fa81b4db07",
+      "baselineTestCommit": "e8df433ef4f50cb16f113ef9e95662616914d0c8",
+      "pinnedFixProof": {
+        "changedFiles": [
+          "src/_path.ts",
+          "test/index.spec.ts"
+        ],
+        "upstreamTestBlob": "a57cf03eb2779df0daf2b532a77607c23ce62d27",
+        "fixedSourceBlob": "4151425d52e8c7bbc78d378f7f2bfd12fc729b50"
+      },
+      "baselineContainsOnlyTrackedTestChanges": true,
+      "oracle": {
+        "type": "Selected assertion bodies from the pinned upstream test file, executed using Node assert instead of Vitest",
+        "parent": {
+          "assertions": 5,
+          "assertionFailures": 5,
+          "exitCode": 1,
+          "elapsedMs": 278,
+          "timedOut": false,
+          "passed": false
+        },
+        "upstreamFix": {
+          "assertions": 5,
+          "assertionFailures": 0,
+          "exitCode": 0,
+          "elapsedMs": 278,
+          "timedOut": false,
+          "passed": true
+        },
+        "redGreen": true,
+        "fullUpstreamTestSuite": "not run; this runner intentionally avoids package installation and lifecycle scripts"
+      },
+      "agent": {
+        "status": "not_run_missing_provider"
+      }
+    }
+  ],
+  "completedAt": "2026-12-06T10:11:24.693Z",
+  "oracleStatus": "historical_oracles_validated",
+  "agentStatus": "runAgent_not_run_missing_provider",
+  "status": "blocked_live_agent_missing_provider"
+}

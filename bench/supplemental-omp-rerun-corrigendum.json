@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "artifactType": "historical supplemental-run corrigendum; no new model inference",
+  "sourceArtifact": "supplemental-omp-rerun.json",
+  "sourceRun": {
+    "startedAt": "2026-12-06T09:33:33.127Z",
+    "completedAt": "2026-12-06T09:40:10.146Z",
+    "maxRounds": 3,
+    "caseCount": 5,
+    "pinnedOracleValidatedCaseCount": 5,
+    "acceptedCaseCount": 3,
+    "acceptedCandidateCount": 4,
+    "candidateCount": 10,
+    "recordedCandidateBehavioralTestCount": 4,
+    "recordedRejectedBeforeBehavioralTestCount": 6,
+    "modelCallCount": 28,
+    "failedModelCallCount": 5,
+    "elapsedMs": 397019
+  },
+  "correction": {
+    "reason": "The earlier branch-level catch retained the error and discarded the branch's already-completed behavioral-test evidence. The original JSON remains unchanged; its candidate-level behavioralTest:null and rejected-before-test counts are not reliable for branches that failed later in executor or critic work.",
+    "greenCandidateCount": {
+      "value": 6,
+      "basis": "Four accepted candidates in the source artifact each record a red-green behavioral result; the operator's review of the run chronology reports two additional candidates that reached green before a later critic transport timeout.",
+      "provenance": "Combined source-artifact results and operator-supplied raw-log chronology; not a new run"
+    },
+    "greenBehavioralTestRoundCount": {
+      "value": 7,
+      "basis": "Four source-artifact accepted candidates each record one green round; operator-reported chronology records two green rounds in pathe-unc-resolve branch-2 and one in ufo-relative-protocol branch-1.",
+      "provenance": "Combined source-artifact results and operator-supplied raw-log chronology; per-round test outputs were not persisted in the original JSON"
+    },
+    "acceptedCandidateCount": 4,
+    "acceptedCaseCount": 3,
+    "acceptanceClarification": "The two additional green candidates did not receive complete critic approval. Green behavioral evidence is not candidate acceptance."
+  },
+  "branchEvidence": [
+    {
+      "caseId": "ufo-relative-protocol",
+      "branchId": "branch-1",
+      "artifactFailure": {
+        "callNumber": 4,
+        "stage": "critic",
+        "elapsedMs": 45024,
+        "error": "omp request aborted at critic stage."
+      },
+      "behavioralTestChronology": "Operator reports a green result before the critic timed out.",
+      "source": "sourceArtifact modelCalls plus operator-supplied chronology"
+    },
+    {
+      "caseId": "pathe-unc-resolve",
+      "branchId": "branch-2",
+      "artifactFailure": {
+        "callNumber": 8,
+        "stage": "critic",
+        "elapsedMs": 45032,
+        "error": "omp request aborted at critic stage."
+      },
+      "behavioralTestChronology": "Operator reports green results in rounds 1 and 2, with a critic revision between them, before the later critic timeout.",
+      "source": "sourceArtifact modelCalls plus operator-supplied chronology"
+    },
+    {
+      "caseId": "defu-module-namespace",
+      "branchId": "branch-2",
+      "artifactFailure": {
+        "callNumber": 3,
+        "stage": "executor",
+        "elapsedMs": 45034,
+        "error": "omp request aborted at executor stage."
+      },
+      "behavioralTestChronology": "No prior green result is asserted by this corrigendum.",
+      "source": "sourceArtifact modelCalls"
+    },
+    {
+      "caseId": "ufo-trailing-slash-query",
+      "branchId": "branch-1",
+      "artifactFailure": {
+        "callNumber": 7,
+        "stage": "executor",
+        "error": "omp exit 1: CLI failure at executor stage; stderr: Working...\\nunknown: Unable to forward upstream stream."
+      },
+      "source": "sourceArtifact modelCalls and candidate error"
+    },
+    {
+      "caseId": "pathe-unc-resolve",
+      "branchId": "branch-1",
+      "artifactFailure": {
+        "callNumber": 5,
+        "stage": "executor",
+        "error": "omp exit 1: CLI failure at executor stage; stderr: Working...\\nunknown: Unable to forward upstream stream."
+      },
+      "source": "sourceArtifact modelCalls and candidate error"
+    },
+    {
+      "caseId": "defu-module-namespace",
+      "branchId": "branch-1",
+      "artifactFailure": {
+        "stage": "executor",
+        "error": "Patch for src/_utils.ts is not grounded in the fresh declaration frame."
+      },
+      "source": "sourceArtifact candidate error"
+    }
+  ],
+  "unchangedHistoricalFacts": {
+    "cliInvocationFailures": 5,
+    "cliFailuresByType": {
+      "criticTimeout": 2,
+      "executorTimeout": 1,
+      "upstreamStreamFailure": 2
+    },
+    "groundingRejections": 1,
+    "initialNoResponseAttempt": "Five unknown-flag CLI failures in the earlier preflight attempt remain recorded separately in sourceArtifact.priorAttempts and are excluded from its 28-call run."
+  },
+  "limitations": [
+    "The original supplemental-omp-rerun.json was not modified.",
+    "Behavioral test round details for the two critic-failed candidates come from the operator's inspection of the original run chronology; they are not present in the artifact's branch summaries.",
+    "No new model inference or upstream full test suite was run to produce this corrigendum.",
+    "Only the five selected pinned assertions per case are covered by the recorded oracle results; they do not establish full-suite behavior or comparative model performance."
+  ]
+}
